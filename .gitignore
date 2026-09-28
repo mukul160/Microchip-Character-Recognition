@@ -1,0 +1,15 @@
+# Python bytecode caches: regenerated automatically on every run
+__pycache__/
+*.pyc
+
+# Task 7 dataset: large, and every teammate downloads it from Canvas
+data/dataset_2026/
+data/dataset_2026.zip
+
+# Trained model weights (Task 7): large, and rebuilt by training
+*.pt
+*.pth
+
+# Editor/OS clutter
+.vscode/
+.DS_Store
