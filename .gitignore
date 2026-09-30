@@ -13,3 +13,4 @@ data/dataset_2026.zip
 # Editor/OS clutter
 .vscode/
 .DS_Store.ipynb_checkpoints/
+venv/
