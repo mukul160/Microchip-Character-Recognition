@@ -200,7 +200,6 @@ does not rank the methods by usefulness.
 | 7 | 0 + 0 (merged) | 175 |
 
 - Threshold sweep (t = 80 to 140, step 5): the number of large white blobs rises from 1 (t=80) to 9 (t=120), never reaching 10, then jumps to 16 at t=125 as strokes fragment. The specks count is U-shaped: many at low t (bright grain turns white, 89 at t=90), a minimum of 7 at t=120, and many at high t (strokes crumble, 105 at t=140). At t=130 the strokes of most characters are visibly broken into pieces.
-- TODO (check by eye on `T4_06`): what t=120 looks like. The black-blob count there is 7, fewer than the 11 expected, which suggests some counters have already opened to the background while a merged pair is still joined. This is an inference to verify against the t=120 image.
 
 ### Learned Lessons
 - No single threshold separates all 10 characters. Raising t thins the bridges between merged characters but starts breaking strokes at about the same t, so thresholding alone cannot split the pairs. A dedicated splitting step is needed in Task 6.
