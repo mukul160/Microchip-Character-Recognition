@@ -139,3 +139,33 @@ does not rank the methods by usefulness.
 - The filter choice must therefore be made primarily from the visual criterion: suppress enough grain while
   keeping the character shapes intact. On this image, about 9x9 is the upper end of the useful range; 15x15
   and 25x25 fail that criterion despite their better noise numbers.
+
+
+## Task 3: Sub-image containing HD44780A00
+
+### Work done
+- Cropped a rectangular ROI around the `HD44780A00` line from the full image. Final ROI: rows 205-340, cols 45-955, sub-image shape 135 x 910.
+- Two sub-images kept for later tasks: one cropped from the original grayscale image, and one cropped from the 5x5 averaged image.
+- The averaged image was smoothed on the full image first, then cropped. Smoothing a crop directly would mirror-pad its borders, which can create artifacts right next to the characters.
+- Both crops saved as PNG (lossless) to `data/processed/`. Reloading the saved original crop gave an array identical to the in-memory crop (`True`), so Tasks 4-6 start from exactly the same pixels.
+
+### Observations
+- The first ROI attempt (rows 205-330) removed `7M2` completely but left the bottom margin too thin. The strokes nearly touched the bottom border.
+- Row-profile margin check on the first attempt: top 11, bottom 5, left 20, right 20 px. The row profile was still falling at the bottom edge instead of settling at background level, so the real clearance was even smaller than 5 px.
+- Extending only the bottom edge to row 340 gave margins of top 10, bottom 14, left 20, right 21 px, and the row profile settled back to background level at the bottom.
+- The top edge could not be moved up without letting `7M2` back into the crop, so the top margin is limited by the gap between the two lines. A comfortable margin was obtained by extending the other three sides instead.
+- The margins are half-maximum estimates from the 5x5 averaged crop, so they are approximate (a few pixels), not exact.
+- Column profile: it shows many more peaks than the 10 characters in `HD44780A00`, and there is no clear dip at each character boundary.
+  - Reason 1: each character produces several peaks (for example, "H" has two vertical strokes).
+  - Reason 2: the valleys inside characters such as "D", "0" and "A" are about as deep as the gaps between characters.
+  - Reason 3: adjacent characters such as "44" and "00" have little visible gap.
+- The 5x5 averaged crop looks visibly smoother than the original crop, with the ring-shaped grain suppressed, while the characters stay readable.
+
+### Learned Lessons
+- Check the margin objectively with row/column profiles instead of judging by eye. The visual check alone suggested the margins were fine, while the profile showed the bottom was too tight.
+- Both the original and averaged crops are carried into Task 4 so we can test whether smoothing before thresholding helps.
+
+### Figures for the report
+- `T3_01_roi_and_subimages.png`: ROI drawn on the full image, plus both crops (use the re-saved version with the bottom edge at row 340)
+- `T3_02_profiles.png`: row and column profiles with the half-maximum threshold and detected extents
+- The printed margins line and the ROI bounds / saved-file check line
