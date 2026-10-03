@@ -169,3 +169,51 @@ does not rank the methods by usefulness.
 - `T3_01_roi_and_subimages.png`: ROI drawn on the full image, plus both crops (use the re-saved version with the bottom edge at row 340)
 - `T3_02_profiles.png`: row and column profiles with the half-maximum threshold and detected extents
 - The printed margins line and the ROI bounds / saved-file check line
+
+## Task 4: Binary image
+
+### Work Done
+- Compared the histograms of the original crop and the 5x5 averaged crop.
+- Implemented Otsu's threshold from the cumulative histogram and cross-checked it against `cv2.threshold` (OpenCV, Otsu flag). Both gave t=107 on both crops.
+- Checked background uniformity with a 3x10 block grid, measured blob sizes with connected components, removed white specks below 500 px, and swept the threshold from 80 to 140.
+- Final binary image: 5x5 averaged crop, Otsu t=107, specks (white blobs < 500 px) removed. Saved as `data/processed/T4_binary_otsu107.png` (lossless). Shape 135 x 910, 35.3% white pixels. The reloaded file is identical to the in-memory array.
+
+### Observations
+- Histograms: the original crop has a spiky comb shape (the original uses only some grey levels); the averaged crop fills the gaps. Both have mean 100.9 (averaging redistributes brightness without changing it). Std drops only from 27.7 to 25.7.
+- The averaged histogram is not bimodal: one main hump around 78 (background) and a shoulder from about 100 to 150 (strokes). Background and stroke brightness overlap heavily, so any single threshold misclassifies some pixels.
+- Otsu t=107 sits at the foot of the shoulder. Both crops give the same t, with 35.9% and 36.0% white pixels.
+- Original crop binary: characters recognisable, but with small holes in strokes and white specks in the background. Averaged crop binary: much cleaner, strokes solid and connected, outlines slightly wavy.
+- Background uniformity: block-wise background level (10th percentile) ranged from 68 to 78 (spread 10), against a gap of 29-39 grey levels to t=107. No strong spatial pattern (mild drift from about 74 on the left to about 70 on the right). A single global threshold is adequate, so adaptive thresholding was not needed.
+- Blob areas: white blobs show a clear cliff between 7 large blobs (>= 3,026 px) and 35 specks (<= 128 px). Any cutoff from about 130 to 3,000 px removes the same specks, so the clean-up is not sensitive to the exact value (500 used).
+- No small black holes inside strokes were found (smallest black blob 623 px, a genuine counter), so no hole filling was applied. The cleaned image still has 11 black blobs: 2 background pieces (46,971 and 11,034 px) plus 9 genuine counters (D, 4, 4, 8 x2, 0 x3, A).
+- The D4 blob (left 106, width 174) spans the full crop height (rows 0-135), touching top and bottom, and splits the background into a left and a right piece.
+- 7 white blobs for 10 characters: three pairs are merged. Widths show it: singles are 79-88 px wide, pairs are 174-175 px.
+
+| Blob | Contents | Width |
+|---|---|---|
+| 1 | H | 88 |
+| 2 | D + 4 (merged) | 174 |
+| 3 | 4 | 82 |
+| 4 | 7 | 79 |
+| 5 | 8 + 0 (merged) | 175 |
+| 6 | A | 83 |
+| 7 | 0 + 0 (merged) | 175 |
+
+- Threshold sweep (t = 80 to 140, step 5): the number of large white blobs rises from 1 (t=80) to 9 (t=120), never reaching 10, then jumps to 16 at t=125 as strokes fragment. The specks count is U-shaped: many at low t (bright grain turns white, 89 at t=90), a minimum of 7 at t=120, and many at high t (strokes crumble, 105 at t=140). At t=130 the strokes of most characters are visibly broken into pieces.
+- TODO (check by eye on `T4_06`): what t=120 looks like. The black-blob count there is 7, fewer than the 11 expected, which suggests some counters have already opened to the background while a merged pair is still joined. This is an inference to verify against the t=120 image.
+
+### Learned Lessons
+- No single threshold separates all 10 characters. Raising t thins the bridges between merged characters but starts breaking strokes at about the same t, so thresholding alone cannot split the pairs. A dedicated splitting step is needed in Task 6.
+- Smoothing before thresholding helped: the averaged crop gave a cleaner binary image than the original crop at the same t.
+- Measuring the blobs before cleaning (instead of applying a standard hole-fill or opening) showed that the only junk was small white specks. Filling holes would have destroyed the real counters.
+- Fixed a divide-by-zero RuntimeWarning in the Otsu code by dividing only where `denom > 0`. The thresholds were unaffected.
+- Final binary (Otsu t=107, averaged crop, specks removed) is carried into Task 5.
+
+### Figures for the report
+- `T4_00_crop_histograms.png`: histograms of the two crops with stats
+- `T4_01_otsu.png`: Otsu binary of both crops with the threshold marked on each histogram
+- `T4_02_background_levels.png`: block-wise background level heatmap
+- `T4_03_blob_areas.png`: white and black blob areas (cliff plot)
+- `T4_04_cleaned_blobs.png`: coloured, numbered blobs showing the 3 merged pairs, with its table
+- `T4_05_threshold_sweep_counts.png` and `T4_06_threshold_sweep_images.png`: threshold sensitivity
+- The printed lines: Otsu thresholds (ours vs cv2), saved-file check, and the bounding-box check
