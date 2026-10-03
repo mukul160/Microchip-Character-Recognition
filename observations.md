@@ -69,8 +69,73 @@ does not rank the methods by usefulness.
 - 8.0 with 16x16 is the noisiest panel; the two effects compound.
 
 ## 8. Decision
-- Percentile stretch and CLAHE (2.0, 8x8) are the two closest candidates. Both are carried into
-  Task 2. The final choice is made after Task 4, based on which gives the cleaner binary image, not on
+- Percentile stretch and CLAHE (2.0, 8x8) are the two closest candidates. The final choice is made after Task 4, based on which gives the cleaner binary image, not on
   which looks most contrast-enhanced.
 - Implementation note for the report: histogram, stretching and equalization are our own code (equalization
   verified against OpenCV); CLAHE is a library call.
+
+# Task 2 observations: averaging filter
+
+## 1. 5x5 averaging result (Figs. T2_01-T2_02)
+- The 5x5 box filter reduces the visible grain, but it also softens the character strokes and their boundaries.
+  The loss of edge detail is stronger than the reduction in background variation: background std falls
+  10.79 -> 8.57 (~21%), while edge strength falls 7.09 -> 3.90 (~45%).
+- This is therefore not independent removal of high-frequency noise. The filter is averaging away part of
+  the character structure at the same time as the grain.
+- Own box-filter implementation matches `cv2.blur` exactly for the 5x5 case (max difference = 0).
+
+## 2. Filter-size sweep (Fig. T2_03)
+
+| Filter size | bg std | edge strength |
+|-------------|--------|---------------|
+| Original    | 10.79  | 7.09          |
+| 3x3         | 9.56   | 5.19          |
+| 5x5         | 8.57   | 3.90          |
+| 9x9         | 7.22   | 2.94          |
+| 15x15       | 5.69   | 2.06          |
+| 25x25       | 4.28   | 1.24          |
+
+- Small windows have limited effect on the grain: even 3x3 only lowers background std from 10.79 to 9.56.
+  This suggests the grain is spatially correlated over several neighbouring pixels rather than being
+  isolated pixel-to-pixel noise. Averaging a small neighbourhood therefore combines similar fluctuations
+  instead of cancelling them strongly.
+- Increasing the window continues to suppress the background variation, but edge strength drops rapidly.
+  The characters remain readable through about 9x9; by 15x15 the strokes are visibly breaking down and
+  neighbouring features begin to merge. The 25x25 result is clearly over-smoothed.
+- The useful range is therefore set by preservation of character shape, not by the minimum achievable
+  background standard deviation.
+
+## 3. Box vs Gaussian vs median (Fig. T2_05)
+
+| Method      | bg std | edge strength |
+|-------------|--------|---------------|
+| Box 5x5     | 8.57   | 3.90          |
+| Gaussian 5x5| 9.27   | 4.79          |
+| Median 5x5  | 8.88   | 4.07          |
+| Box 9x9     | 7.22   | 2.94          |
+| Gaussian 9x9| 8.30   | 3.66          |
+| Median 9x9  | 7.52   | 3.06          |
+
+- All three filters show the same basic trade-off on this image: stronger smoothing lowers the background
+  variation but also weakens the character edges. None gives a large separation between noise removal and
+  stroke preservation.
+- Gaussian filtering preserves somewhat more edge strength because the centre pixels receive higher weight,
+  but correspondingly removes less of the background variation. The box filter smooths more aggressively
+  because every pixel in the window has equal weight.
+- Median filtering is normally advantageous for isolated impulse/salt-and-pepper noise, because an extreme
+  pixel can be rejected without averaging it into its neighbours. Here the grain is spatially correlated
+  rather than isolated, so neighbouring grain values also enter the median and the advantage is small.
+- This explains why box, Gaussian and median look broadly similar here: the dominant disturbance exists over
+  multi-pixel regions, while the character strokes themselves also occupy that spatial scale. A local filter
+  therefore has difficulty suppressing one without affecting the other.
+
+## 4. Metrics and decision
+- A noise-reduction/edge-loss ratio can keep improving as the kernel grows: relative to the original,
+  `(10.79 - bg std) / (7.09 - edge strength)` rises from about 0.65 at 3x3 to 1.11 at 25x25.
+  Taken alone, that ratio would misleadingly favour the largest, most destructive filters.
+- The reason is that the metric rewards every further reduction in background variation even after the
+  character strokes have become too blurred to be useful. Once readability is lost, additional smoothing
+  has no practical value for the later recognition/segmentation tasks.
+- The filter choice must therefore be made primarily from the visual criterion: suppress enough grain while
+  keeping the character shapes intact. On this image, about 9x9 is the upper end of the useful range; 15x15
+  and 25x25 fail that criterion despite their better noise numbers.
