@@ -1,0 +1,297 @@
+{
+  "kind": "svm",
+  "optional": true,
+  "exp_name": "svm_hog32",
+  "model_bundle": "models\\svm_hog32_svm.joblib",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "direct",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "feature_config": {
+    "feature_source": "hog",
+    "input_size": 32,
+    "pixels": 0,
+    "hog_features": 324,
+    "total_features": 324,
+    "hog": {
+      "cell": 8,
+      "block": 2,
+      "n_bins": 9
+    },
+    "feature_extraction_seconds": 3.807
+  },
+  "svm_config": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale",
+    "scaler": "StandardScaler (fitted on the training side only)",
+    "probability": false
+  },
+  "tuning": null,
+  "complexity": {
+    "n_support_vectors": 884,
+    "support_vector_dimensions": 324,
+    "dual_coefficients": 5304,
+    "estimated_stored_floats": 291720,
+    "note": "an SVM stores support vectors, not a fixed parameter matrix; 'estimated_stored_floats' is the comparable size measure, while the MLP reports a trainable parameter count"
+  },
+  "test_set": {
+    "split_file": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data\\splits\\split.csv",
+    "n_samples": 1778,
+    "per_class_support": {
+      "0": 254,
+      "4": 254,
+      "7": 254,
+      "8": 254,
+      "A": 254,
+      "D": 254,
+      "H": 254
+    },
+    "limited_smoke_test": false,
+    "split_report": {
+      "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
+      "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "effectiveness": {
+    "accuracy": 0.996063,
+    "n_correct": 1771,
+    "macro_f1": 0.996063,
+    "per_class": {
+      "0": {
+        "precision": 0.992188,
+        "recall": 1.0,
+        "f1": 0.996078,
+        "support": 254,
+        "predicted": 256,
+        "correct": 254
+      },
+      "4": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 254,
+        "predicted": 254,
+        "correct": 254
+      },
+      "7": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 254,
+        "predicted": 254,
+        "correct": 254
+      },
+      "8": {
+        "precision": 1.0,
+        "recall": 0.992126,
+        "f1": 0.996047,
+        "support": 254,
+        "predicted": 252,
+        "correct": 252
+      },
+      "A": {
+        "precision": 0.988235,
+        "recall": 0.992126,
+        "f1": 0.990177,
+        "support": 254,
+        "predicted": 255,
+        "correct": 252
+      },
+      "D": {
+        "precision": 0.992188,
+        "recall": 1.0,
+        "f1": 0.996078,
+        "support": 254,
+        "predicted": 256,
+        "correct": 254
+      },
+      "H": {
+        "precision": 1.0,
+        "recall": 0.988189,
+        "f1": 0.994059,
+        "support": 254,
+        "predicted": 251,
+        "correct": 251
+      }
+    },
+    "largest_confusions": [
+      {
+        "true": "H",
+        "predicted": "A",
+        "count": 3,
+        "share_of_true_class": 0.011811
+      },
+      {
+        "true": "8",
+        "predicted": "D",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "A",
+        "predicted": "0",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      }
+    ],
+    "confusion_matrix": [
+      [
+        254,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        254,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        252,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        252,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        254,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        251
+      ]
+    ],
+    "confusion_matrix_row_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ],
+    "confusion_matrix_col_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ]
+  },
+  "efficiency": {
+    "training_seconds_total": 0.26,
+    "batched": {
+      "mode": "batched",
+      "batch_size": 256,
+      "samples_timed": 1778,
+      "repeats": 3,
+      "warmup_batches": 2,
+      "device": "cpu",
+      "seconds_per_repeat": 0.133948,
+      "ms_per_sample": 0.075336,
+      "samples_per_second": 13273.831
+    },
+    "single_sample": {
+      "mode": "single_sample",
+      "batch_size": 1,
+      "samples_timed": 256,
+      "warmup_samples": 5,
+      "device": "cpu",
+      "total_seconds": 0.060846,
+      "ms_per_sample": 0.23768,
+      "samples_per_second": 4207.329
+    },
+    "timing_conditions": "scikit-learn predict on CPU with the stated batch sizes; the reported single-sample figure includes per-call Python and sklearn overhead, which dominates for a single row"
+  },
+  "environment": {
+    "device": "cpu (scikit-learn)",
+    "note": "the SVM baseline was not run on a GPU"
+  },
+  "figures": {
+    "confusion_matrix": "results\\figures\\svm_hog32_confusion_matrix.png"
+  },
+  "predictions_csv": "results\\experiments\\svm_hog32_test_predictions.csv",
+  "leakage_statement": "Trained and tuned on rows marked 'train' in the shared split only. Figure 1 / Task 6 crops were not read."
+}

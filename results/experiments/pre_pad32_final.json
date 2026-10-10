@@ -1,0 +1,290 @@
+{
+  "exp_name": "pre_pad32",
+  "record_name": "pre_pad32_final",
+  "kind": "mlp",
+  "stage": "final",
+  "is_final_candidate": true,
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "aspect_pad",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "preprocess_notes": {
+    "threshold_derivation": null,
+    "n_features": 1024
+  },
+  "mlp_config": {
+    "n_features": 1024,
+    "hidden_sizes": [
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.0,
+    "n_classes": 7
+  },
+  "architecture": "1024 -> 256 -> 7 (relu)",
+  "architecture_summary": [
+    {
+      "name": "net.0",
+      "type": "Linear",
+      "in_features": 1024,
+      "out_features": 256,
+      "parameters": 262400
+    },
+    {
+      "name": "net.1",
+      "type": "ReLU"
+    },
+    {
+      "name": "net.2",
+      "type": "Linear",
+      "in_features": 256,
+      "out_features": 7,
+      "parameters": 1799
+    }
+  ],
+  "training": {
+    "exp_name": "pre_pad32",
+    "stage": "final",
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "val_fraction": 0.0,
+    "seed": 42,
+    "device": "cuda",
+    "num_workers": 0,
+    "selection_source": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-d-task7-2\\ME5411_Project-task7-2\\results\\experiments\\pre_pad32.json",
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.591302,
+      "train_accuracy": 0.859768,
+      "epoch_seconds": 2.78,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.182671,
+      "train_accuracy": 0.951631,
+      "epoch_seconds": 2.761,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.129781,
+      "train_accuracy": 0.966817,
+      "epoch_seconds": 2.776,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.098704,
+      "train_accuracy": 0.976378,
+      "epoch_seconds": 2.769,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.079182,
+      "train_accuracy": 0.982377,
+      "epoch_seconds": 2.581,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.066793,
+      "train_accuracy": 0.985377,
+      "epoch_seconds": 2.319,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.055131,
+      "train_accuracy": 0.989314,
+      "epoch_seconds": 2.404,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.046097,
+      "train_accuracy": 0.992501,
+      "epoch_seconds": 2.498,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.040377,
+      "train_accuracy": 0.993251,
+      "epoch_seconds": 2.8,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.034257,
+      "train_accuracy": 0.994563,
+      "epoch_seconds": 2.771,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.031045,
+      "train_accuracy": 0.994188,
+      "epoch_seconds": 2.78,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.028951,
+      "train_accuracy": 0.995688,
+      "epoch_seconds": 2.774,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.023314,
+      "train_accuracy": 0.996813,
+      "epoch_seconds": 2.783,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.019719,
+      "train_accuracy": 0.99775,
+      "epoch_seconds": 2.768,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.016266,
+      "train_accuracy": 0.998688,
+      "epoch_seconds": 2.788,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.014128,
+      "train_accuracy": 0.999438,
+      "epoch_seconds": 2.746,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.012058,
+      "train_accuracy": 0.99925,
+      "epoch_seconds": 2.509,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.012207,
+      "train_accuracy": 0.999625,
+      "epoch_seconds": 2.443,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.010863,
+      "train_accuracy": 0.999438,
+      "epoch_seconds": 2.412,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.009184,
+      "train_accuracy": 0.999625,
+      "epoch_seconds": 2.367,
+      "selection_metric": "train_accuracy"
+    }
+  ],
+  "best_epoch": 18,
+  "best_selection_metric": 0.9996250468691413,
+  "selection_metric": "train_accuracy",
+  "epochs_trained": 20,
+  "max_val_accuracy": null,
+  "max_val_loss": null,
+  "final_epoch_val_loss": null,
+  "parameter_count": 264199,
+  "timings": {
+    "training_total_seconds": 52.844,
+    "last_epoch_seconds": 2.367,
+    "steady_state_seconds_per_epoch": 2.761,
+    "timing_note": "wall clock around the epoch loop; the first epoch is cold (interpreter, data cache, cuDNN autotune) so the median of epochs 2..N is reported as the steady-state figure"
+  },
+  "data": {
+    "split_file": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data\\splits\\split.csv",
+    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "n_train": 5334,
+    "n_val": 0,
+    "n_test_in_split": 1778,
+    "split_report": {
+      "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
+      "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "torch_cuda_version": "13.0",
+    "cudnn_deterministic": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_count": 1
+  },
+  "checkpoint": "models\\pre_pad32_final.pt",
+  "has_validation_subset": false,
+  "selection_protocol": {
+    "primary_metric": "val_accuracy on a validation subset carved out of the official 75% training portion",
+    "secondary_metric": "val_loss, recorded for convergence and overfitting diagnosis (not the primary ordering key)",
+    "official_test_used_for_selection": false,
+    "figure1_used_for_selection": false,
+    "note": "Every configuration comparison for Task 7-2 is made on this validation signal. The official 25% test set is read only by src/evaluate.py, after the final configuration is frozen."
+  },
+  "leakage_statement": "Training read dataset_2026 rows marked 'train' in the shared split only. The official test rows were not loaded by this script. Figure 1 / Task 6 crops were not read and did not influence selection.",
+  "materials": null
+}

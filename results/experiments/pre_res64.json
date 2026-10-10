@@ -1,0 +1,330 @@
+{
+  "exp_name": "pre_res64",
+  "record_name": "pre_res64",
+  "kind": "mlp",
+  "stage": "selection",
+  "is_final_candidate": false,
+  "preprocess_config": {
+    "input_size": 64,
+    "resize": "direct",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "preprocess_notes": {
+    "threshold_derivation": null,
+    "n_features": 4096
+  },
+  "mlp_config": {
+    "n_features": 4096,
+    "hidden_sizes": [
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.0,
+    "n_classes": 7
+  },
+  "architecture": "4096 -> 256 -> 7 (relu)",
+  "architecture_summary": [
+    {
+      "name": "net.0",
+      "type": "Linear",
+      "in_features": 4096,
+      "out_features": 256,
+      "parameters": 1048832
+    },
+    {
+      "name": "net.1",
+      "type": "ReLU"
+    },
+    {
+      "name": "net.2",
+      "type": "Linear",
+      "in_features": 256,
+      "out_features": 7,
+      "parameters": 1799
+    }
+  ],
+  "training": {
+    "exp_name": "pre_res64",
+    "stage": "selection",
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "val_fraction": 0.1,
+    "seed": 42,
+    "device": "cuda",
+    "num_workers": 0,
+    "selection_source": null,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.391578,
+      "train_accuracy": 0.887547,
+      "epoch_seconds": 2.485,
+      "val_loss": 0.16063,
+      "val_accuracy": 0.951128,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.127114,
+      "train_accuracy": 0.964806,
+      "epoch_seconds": 2.292,
+      "val_loss": 0.105742,
+      "val_accuracy": 0.964286,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.085301,
+      "train_accuracy": 0.977093,
+      "epoch_seconds": 2.355,
+      "val_loss": 0.088181,
+      "val_accuracy": 0.969925,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.058305,
+      "train_accuracy": 0.988963,
+      "epoch_seconds": 2.368,
+      "val_loss": 0.059025,
+      "val_accuracy": 0.983083,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.041953,
+      "train_accuracy": 0.992503,
+      "epoch_seconds": 2.343,
+      "val_loss": 0.05972,
+      "val_accuracy": 0.979323,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.031496,
+      "train_accuracy": 0.99521,
+      "epoch_seconds": 2.184,
+      "val_loss": 0.046211,
+      "val_accuracy": 0.983083,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.022919,
+      "train_accuracy": 0.997293,
+      "epoch_seconds": 2.165,
+      "val_loss": 0.04223,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.018963,
+      "train_accuracy": 0.998334,
+      "epoch_seconds": 2.313,
+      "val_loss": 0.038041,
+      "val_accuracy": 0.984962,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.013943,
+      "train_accuracy": 0.998959,
+      "epoch_seconds": 2.501,
+      "val_loss": 0.036949,
+      "val_accuracy": 0.990602,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.011015,
+      "train_accuracy": 0.999375,
+      "epoch_seconds": 2.558,
+      "val_loss": 0.033581,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.007997,
+      "train_accuracy": 1.0,
+      "epoch_seconds": 2.492,
+      "val_loss": 0.034723,
+      "val_accuracy": 0.984962,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.007826,
+      "train_accuracy": 0.999375,
+      "epoch_seconds": 2.41,
+      "val_loss": 0.03496,
+      "val_accuracy": 0.983083,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.009263,
+      "train_accuracy": 0.998542,
+      "epoch_seconds": 2.242,
+      "val_loss": 0.038856,
+      "val_accuracy": 0.984962,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.009538,
+      "train_accuracy": 0.998542,
+      "epoch_seconds": 2.299,
+      "val_loss": 0.03155,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.005103,
+      "train_accuracy": 0.999792,
+      "epoch_seconds": 2.335,
+      "val_loss": 0.026397,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.004987,
+      "train_accuracy": 0.999584,
+      "epoch_seconds": 2.309,
+      "val_loss": 0.040682,
+      "val_accuracy": 0.984962,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.011568,
+      "train_accuracy": 0.997709,
+      "epoch_seconds": 2.204,
+      "val_loss": 0.039421,
+      "val_accuracy": 0.983083,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.006172,
+      "train_accuracy": 0.999167,
+      "epoch_seconds": 2.253,
+      "val_loss": 0.033683,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.006611,
+      "train_accuracy": 0.998751,
+      "epoch_seconds": 2.374,
+      "val_loss": 0.028808,
+      "val_accuracy": 0.984962,
+      "selection_metric": "val_accuracy"
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.002726,
+      "train_accuracy": 1.0,
+      "epoch_seconds": 2.456,
+      "val_loss": 0.0287,
+      "val_accuracy": 0.988722,
+      "selection_metric": "val_accuracy"
+    }
+  ],
+  "best_epoch": 9,
+  "best_selection_metric": 0.9906015037593985,
+  "selection_metric": "val_accuracy",
+  "epochs_trained": 20,
+  "max_val_accuracy": 0.990602,
+  "max_val_loss": 0.16063,
+  "final_epoch_val_loss": 0.0287,
+  "parameter_count": 1050631,
+  "timings": {
+    "training_total_seconds": 51.728,
+    "last_epoch_seconds": 2.456,
+    "steady_state_seconds_per_epoch": 2.335,
+    "timing_note": "wall clock around the epoch loop; the first epoch is cold (interpreter, data cache, cuDNN autotune) so the median of epochs 2..N is reported as the steady-state figure"
+  },
+  "data": {
+    "split_file": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data\\splits\\split.csv",
+    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "n_train": 4802,
+    "n_val": 532,
+    "n_test_in_split": 1778,
+    "split_report": {
+      "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
+      "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "torch_cuda_version": "13.0",
+    "cudnn_deterministic": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_count": 1
+  },
+  "checkpoint": "models\\pre_res64.pt",
+  "has_validation_subset": true,
+  "selection_protocol": {
+    "primary_metric": "val_accuracy on a validation subset carved out of the official 75% training portion",
+    "secondary_metric": "val_loss, recorded for convergence and overfitting diagnosis (not the primary ordering key)",
+    "official_test_used_for_selection": false,
+    "figure1_used_for_selection": false,
+    "note": "Every configuration comparison for Task 7-2 is made on this validation signal. The official 25% test set is read only by src/evaluate.py, after the final configuration is frozen."
+  },
+  "leakage_statement": "Training read dataset_2026 rows marked 'train' in the shared split only. The official test rows were not loaded by this script. Figure 1 / Task 6 crops were not read and did not influence selection.",
+  "materials": null
+}
