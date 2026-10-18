@@ -1,0 +1,26 @@
+digraph T7_2 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  subgraph cluster_pre { label="Shared input conversion (dataset, test and chip images)"; fontname="Arial"; fontsize=10; color="#bbbbbb"; style="rounded";
+    ds [label="split.csv (shared with 7-1)\n5334 train / 1778 test", shape=parallelogram, fillcolor="#dde8f5"];
+    chip [label="10 chip crops (Task 6)", shape=parallelogram, fillcolor="#dde8f5"];
+    pol [label="Polarity: light border -> invert\n(character bright, background 0)"];
+    ds -> pol; chip -> pol; }
+  subgraph cluster_mlp { label="MLP (final model)"; labelloc=b; fontname="Arial"; fontsize=10; color="#bbbbbb"; style="rounded";
+    rm [label="Resize to 32 x 32 keeping aspect ratio,\npad with background; scale to [0, 1]"];
+    fl [label="Flatten to 1024 values"];
+    sel [label="Selection: 9 settings trained on 90% of train,\ncompared on 10% validation\n(resolution, binary, padding, normalization,\nwidth / depth, learning rate)"];
+    fin [label="Retrain the chosen setting (pre_pad32,\ntied best on validation) on all 5334 images\nfor E* = 20 epochs: 1024 -> 256 -> 7,\nReLU, Adam, cross-entropy"];
+    rm -> fl -> sel -> fin; }
+  subgraph cluster_svm { label="SVM baseline"; labelloc=b; fontname="Arial"; fontsize=10; color="#bbbbbb"; style="rounded";
+    rs [label="Resize to 32 x 32 (stretch);\nscale to [0, 1]"];
+    hog [label="HOG features (own code): 8 px cells,\n2 x 2 blocks, 9 bins -> 324 values"];
+    sc [label="Standardise (fitted on train only)"];
+    cvn [label="RBF SVM: C and gamma by 3-fold CV\non the training side"];
+    rs -> hog -> sc -> cvn; }
+  pol -> rm; pol -> rs;
+  ev [label="Evaluate once on the 1778 test images:\naccuracy, confusion matrix, timing"];
+  inf [label="Classify the 10 chip characters\n(chip never used for training or selection)"];
+  end [label="Predicted string vs HD44780A00", shape=ellipse, fillcolor="#e0f0e0"];
+  fin -> ev; cvn -> ev; ev -> inf -> end;
+}

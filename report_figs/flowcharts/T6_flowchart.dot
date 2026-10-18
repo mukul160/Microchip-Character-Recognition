@@ -1,0 +1,18 @@
+digraph T6 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  start [label="T4 binary image", shape=parallelogram, fillcolor="#dde8f5"];
+  cc [label="8-connected components (OpenCV),\nsorted left to right: 7 blobs"];
+  w [label="Single-character width = median of the\nnarrower half of blob widths (82.5 px)"];
+  loop [label="For each blob:\nn = round(width / single width)", fillcolor="#fff3d6"];
+  q [label="n = 1 or 2?", shape=diamond, fillcolor="#fff3d6"];
+  keep [label="n = 1: keep the blob\nas one character"];
+  seam [label="n = 2: dynamic-programming seam, top to bottom\ncost = column occupancy + distance-from-midpoint\npenalty (band 5% of width), step <= 1 px per row"];
+  split [label="Assign pixels left / right of the seam\n(no pixels removed)"];
+  stop [label="n > 2: stop with an error\n(not handled by this method)", fillcolor="#f6dede"];
+  val [label="Checks: 10 segments, each one connected\npiece, every foreground pixel owned exactly once"];
+  exp [label="Tight crop + 8 px padding per character,\nlabel image 1-10, index.csv"];
+  end [label="data/processed/task6/\n10 characters in reading order -> Task 7", shape=ellipse, fillcolor="#e0f0e0"];
+  start -> cc -> w -> loop -> q; q -> keep [label=" 1"]; q -> seam [label=" 2"]; q -> stop [label=" > 2", style=dashed];
+  seam -> split; keep -> val; split -> val; val -> exp -> end;
+}

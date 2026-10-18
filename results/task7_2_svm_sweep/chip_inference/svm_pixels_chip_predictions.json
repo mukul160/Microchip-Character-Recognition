@@ -1,0 +1,156 @@
+{
+  "kind": "svm_chip_inference",
+  "optional": true,
+  "exp_name": "svm_pixels",
+  "model_bundle": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_pixels_svm.joblib",
+  "task6_dir": "/home/mukul/ME5411_project/data/processed/task6",
+  "task6_metadata_reference": "HD44780A00",
+  "crop_kind": "binary",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "direct",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "feature_config": {
+    "feature_source": "pixels",
+    "input_size": 32,
+    "hog": {
+      "cell": 8,
+      "block": 2,
+      "n_bins": 9
+    }
+  },
+  "class_order": [
+    "0",
+    "4",
+    "7",
+    "8",
+    "A",
+    "D",
+    "H"
+  ],
+  "n_characters": 10,
+  "predicted_string": "AAAAAAAAAA",
+  "predictions": [
+    {
+      "index": 1,
+      "source_file": "char_01_binary.png",
+      "reference_character": "H",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 2,
+      "source_file": "char_02_binary.png",
+      "reference_character": "D",
+      "touches_roi_border": "True",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 3,
+      "source_file": "char_03_binary.png",
+      "reference_character": "4",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 4,
+      "source_file": "char_04_binary.png",
+      "reference_character": "4",
+      "touches_roi_border": "True",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 5,
+      "source_file": "char_05_binary.png",
+      "reference_character": "7",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 6,
+      "source_file": "char_06_binary.png",
+      "reference_character": "8",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 7,
+      "source_file": "char_07_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 8,
+      "source_file": "char_08_binary.png",
+      "reference_character": "A",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 9,
+      "source_file": "char_09_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    },
+    {
+      "index": 10,
+      "source_file": "char_10_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": null
+    }
+  ],
+  "agreement_with_reference": {
+    "reference": "HD44780A00",
+    "predicted": "AAAAAAAAAA",
+    "comparable": true,
+    "n_characters": 10,
+    "n_correct": 1,
+    "character_accuracy": 0.1,
+    "per_position_match": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "inference_time_seconds": 0.008784,
+  "inference_timing_conditions": "batched scikit-learn predict on all Task 6 characters at once, on CPU, including HOG extraction for those characters",
+  "confidence_note": "SVC(probability=False) provides no calibrated probability, so no confidence value is reported instead of fabricating one",
+  "leakage_statement": "The Figure 1 characters are inference-only and were not used for training, tuning or model selection.",
+  "figure": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/figures/svm_pixels_chip_predictions.png",
+  "csv": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/chip_inference/svm_pixels_chip_predictions.csv"
+}

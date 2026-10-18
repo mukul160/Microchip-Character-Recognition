@@ -26,8 +26,9 @@ data/
   processed/task6/          the 10 segmented chip characters (inputs of Task 7 inference)
 notebooks/                  one notebook per task group
 models/                     trained Task 7 models (tracked, so results reproduce without retraining)
-results/                    Task 7 result records (task7_cnn/, experiments/ for 7-2, task7_3_comparison/)
-report_figs/                figures used in the report (T<task>_..., flowcharts/)
+results/                    Task 7 result records (task7_cnn/, experiments/ for 7-2, task7_2_svm_sweep/,
+                            task7_3_comparison/)
+report_figs/                figures used in the report (T<task>_...); flowcharts/ has one per task (T1-T7_2)
 src/                        scripts (see the table below)
 observations*.md            each member's notes for the report
 requirements.txt            shared Python packages for ALL tasks
@@ -68,6 +69,7 @@ All commands are run from the repository root. Notebooks: select the venv as the
 | 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
 | 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
 | 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | `RUN_GUIDE.md` | Yitian You |
+| 7-2 SVM sensitivity | `python src/run_svm_sweep.py` | `results/task7_2_svm_sweep/README.md` | Mukul Yadav |
 | 7-3 comparison | `python src/run_task7_comparison.py` | below | Mukul Yadav |
 
 Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can

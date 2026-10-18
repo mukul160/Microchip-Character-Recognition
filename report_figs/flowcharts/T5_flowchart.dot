@@ -1,0 +1,13 @@
+digraph T5 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  start [label="T4_binary_otsu107.png\n(135 x 910, white = character)", shape=parallelogram, fillcolor="#dde8f5"];
+  chk [label="Check: values only 0 / 255,\nsame size as the grayscale crop"];
+  ero [label="3x3 erosion (own code),\noutside the image = background"];
+  sub [label="Outline = foreground AND NOT eroded\n(pixels with a background 8-neighbour)"];
+  cv [label="Check: erosion identical\nto OpenCV erosion"];
+  hier [label="Contour hierarchy (OpenCV):\nexternal vs hole contours"];
+  res [label="7 external contours (3 still merged pairs)\n9 hole contours (character counters)"];
+  end [label="T5_outline.png, figures T5_01 / T5_02", shape=ellipse, fillcolor="#e0f0e0"];
+  start -> chk -> ero -> sub -> cv -> hier -> res -> end;
+}

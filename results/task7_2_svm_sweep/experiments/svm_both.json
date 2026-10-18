@@ -1,0 +1,330 @@
+{
+  "kind": "svm",
+  "optional": true,
+  "exp_name": "svm_both",
+  "model_bundle": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_both_svm.joblib",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "direct",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "feature_config": {
+    "feature_source": "both",
+    "input_size": 32,
+    "pixels": 1024,
+    "hog_features": 324,
+    "total_features": 1348,
+    "hog": {
+      "cell": 8,
+      "block": 2,
+      "n_bins": 9
+    },
+    "feature_extraction_seconds": 1.678
+  },
+  "svm_config": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale",
+    "scaler": "StandardScaler (fitted on the training side only)",
+    "probability": false
+  },
+  "tuning": {
+    "method": "3-fold stratified cross-validation",
+    "search_space": {
+      "svc__C": [
+        "1.0",
+        "10.0",
+        "100.0"
+      ],
+      "svc__gamma": [
+        "scale",
+        "0.01",
+        "0.001"
+      ]
+    },
+    "best_params": {
+      "svc__C": "100.0",
+      "svc__gamma": "scale"
+    },
+    "best_cv_accuracy": 0.988376,
+    "n_candidates": 9,
+    "note": "selection used the training side only; the official test split was not involved in choosing these values"
+  },
+  "complexity": {
+    "n_support_vectors": 1075,
+    "support_vector_dimensions": 1348,
+    "dual_coefficients": 6450,
+    "estimated_stored_floats": 1455550,
+    "note": "an SVM stores support vectors, not a fixed parameter matrix; 'estimated_stored_floats' is the comparable size measure, while the MLP reports a trainable parameter count"
+  },
+  "test_set": {
+    "split_file": "/home/mukul/ME5411_project/data/splits/split.csv",
+    "n_samples": 1778,
+    "per_class_support": {
+      "0": 254,
+      "4": 254,
+      "7": 254,
+      "8": 254,
+      "A": 254,
+      "D": 254,
+      "H": 254
+    },
+    "limited_smoke_test": false,
+    "split_report": {
+      "split_root": "/home/mukul/ME5411_project",
+      "dataset_root": "/home/mukul/ME5411_project/data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "effectiveness": {
+    "accuracy": 0.992688,
+    "n_correct": 1765,
+    "macro_f1": 0.992724,
+    "per_class": {
+      "0": {
+        "precision": 0.996047,
+        "recall": 0.992126,
+        "f1": 0.994083,
+        "support": 254,
+        "predicted": 253,
+        "correct": 252
+      },
+      "4": {
+        "precision": 1.0,
+        "recall": 0.992126,
+        "f1": 0.996047,
+        "support": 254,
+        "predicted": 252,
+        "correct": 252
+      },
+      "7": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 254,
+        "predicted": 254,
+        "correct": 254
+      },
+      "8": {
+        "precision": 1.0,
+        "recall": 0.988189,
+        "f1": 0.994059,
+        "support": 254,
+        "predicted": 251,
+        "correct": 251
+      },
+      "A": {
+        "precision": 0.996047,
+        "recall": 0.992126,
+        "f1": 0.994083,
+        "support": 254,
+        "predicted": 253,
+        "correct": 252
+      },
+      "D": {
+        "precision": 0.962121,
+        "recall": 1.0,
+        "f1": 0.980695,
+        "support": 254,
+        "predicted": 264,
+        "correct": 254
+      },
+      "H": {
+        "precision": 0.996016,
+        "recall": 0.984252,
+        "f1": 0.990099,
+        "support": 254,
+        "predicted": 251,
+        "correct": 250
+      }
+    },
+    "largest_confusions": [
+      {
+        "true": "H",
+        "predicted": "D",
+        "count": 4,
+        "share_of_true_class": 0.015748
+      },
+      {
+        "true": "0",
+        "predicted": "D",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "4",
+        "predicted": "D",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "8",
+        "predicted": "D",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "8",
+        "predicted": "A",
+        "count": 1,
+        "share_of_true_class": 0.003937
+      }
+    ],
+    "confusion_matrix": [
+      [
+        252,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        252,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        251,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        252,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        254,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        250
+      ]
+    ],
+    "confusion_matrix_row_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ],
+    "confusion_matrix_col_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ]
+  },
+  "efficiency": {
+    "training_seconds_total": 57.421,
+    "batched": {
+      "mode": "batched",
+      "batch_size": 256,
+      "samples_timed": 1778,
+      "repeats": 3,
+      "warmup_batches": 2,
+      "device": "cpu",
+      "seconds_per_repeat": 0.606967,
+      "ms_per_sample": 0.341376,
+      "samples_per_second": 2929.319
+    },
+    "single_sample": {
+      "mode": "single_sample",
+      "batch_size": 1,
+      "samples_timed": 256,
+      "warmup_samples": 5,
+      "device": "cpu",
+      "total_seconds": 0.117881,
+      "ms_per_sample": 0.460473,
+      "samples_per_second": 2171.682
+    },
+    "timing_conditions": "scikit-learn predict on CPU with the stated batch sizes; the reported single-sample figure includes per-call Python and sklearn overhead, which dominates for a single row"
+  },
+  "environment": {
+    "device": "cpu (scikit-learn)",
+    "note": "the SVM baseline was not run on a GPU"
+  },
+  "figures": {
+    "confusion_matrix": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/figures/svm_both_confusion_matrix.png"
+  },
+  "predictions_csv": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/experiments/svm_both_test_predictions.csv",
+  "leakage_statement": "Trained and tuned on rows marked 'train' in the shared split only. Figure 1 / Task 6 crops were not read."
+}

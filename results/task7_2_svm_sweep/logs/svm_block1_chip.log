@@ -1,0 +1,32 @@
+========================================================================
+Figure 1 inference (Task 7-2 SVM baseline): svm_block1
+========================================================================
+model bundle     : /home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_block1_svm.joblib
+task6 dir        : /home/mukul/ME5411_project/data/processed/task6
+crop kind        : binary
+preprocessing    : {'input_size': 32, 'resize': 'direct', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
+feature source   : hog
+Task 6 reference : HD44780A00 (stored by Tasks 1-6; manual check only)
+characters       : 10
+
+  # file                          pred  reference
+  1 char_01_binary.png               H  H
+  2 char_02_binary.png               D  D
+  3 char_03_binary.png               4  4
+  4 char_04_binary.png               4  4
+  5 char_05_binary.png               7  7
+  6 char_06_binary.png               8  8
+  7 char_07_binary.png               0  0
+  8 char_08_binary.png               A  A
+  9 char_09_binary.png               0  0
+ 10 char_10_binary.png               0  0
+
+predicted string : HD44780A00
+inference time   : 8.03 ms for 10 characters (0.80 ms/character, cpu)
+reference string : HD44780A00
+character match  : 10/10 (100.0%)
+NOTE: this comparison is for reporting only.
+
+predictions csv  : /home/mukul/ME5411_project/results/task7_2_svm_sweep/chip_inference/svm_block1_chip_predictions.csv
+predictions json : /home/mukul/ME5411_project/results/task7_2_svm_sweep/chip_inference/svm_block1_chip_predictions.json
+figure           : /home/mukul/ME5411_project/results/task7_2_svm_sweep/figures/svm_block1_chip_predictions.png

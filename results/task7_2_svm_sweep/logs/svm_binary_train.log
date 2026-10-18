@@ -1,0 +1,111 @@
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/mukul/venvs/me5411/lib/python3.14/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+========================================================================
+Task 7-2 SVM baseline (optional): svm_binary
+========================================================================
+preprocessing    : {'input_size': 32, 'resize': 'direct', 'representation': 'binary', 'threshold': 0.4921875, 'threshold_source': 'dataset_train_otsu', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
+feature source   : hog
+HOG              : cells 8, blocks 2x2, bins 9 -> 324 features
+feature vector   : 324 values per image
+train samples    : 5334
+test samples     : 1778 (official 25% side of the shared split)
+feature matrix   : train (5334, 324), test (1778, 324) (1.7s to extract)
+
+grid search (3-fold CV on the TRAINING side only): {'svc__C': [1.0, 10.0, 100.0], 'svc__gamma': ['scale', 0.01, 0.001]}
+best params      : {'svc__C': '100.0', 'svc__gamma': 'scale'} (CV accuracy 0.9792)
+
+experiment       : svm_binary
+overall accuracy : 0.9809  (1744/1778)
+
+ class  support  precision   recall       f1
+     0      254     0.9432   0.9803   0.9614
+     4      254     0.9960   0.9882   0.9921
+     7      254     1.0000   0.9921   0.9960
+     8      254     0.9960   0.9803   0.9881
+     A      254     0.9764   0.9764   0.9764
+     D      254     0.9802   0.9764   0.9783
+     H      254     0.9763   0.9724   0.9744
+ macro                                0.9810
+
+confusion matrix (rows true, columns predicted)
+               0       4       7       8       A       D       H
+       0     249       0       0       1       1       2       1
+       4       3     251       0       0       0       0       0
+       7       1       0     252       0       1       0       0
+       8       2       0       0     249       0       2       1
+       A       2       0       0       0     248       1       3
+       D       4       1       0       0       0     248       1
+       H       3       0       0       0       4       0     247
+
+largest confusions
+  true D -> predicted 0: 4 (1.57% of the true D samples)
+  true H -> predicted A: 4 (1.57% of the true H samples)
+  true 4 -> predicted 0: 3 (1.18% of the true 4 samples)
+  true A -> predicted H: 3 (1.18% of the true A samples)
+  true H -> predicted 0: 3 (1.18% of the true H samples)
+
+support vectors  : 915
+training time    : 8.3s
+batched inference: 0.0844 ms/sample (batch 256, cpu)
+single-sample    : 0.2115 ms/sample (batch 1, cpu)
+
+model bundle     : /home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_binary_svm.joblib
+result record    : /home/mukul/ME5411_project/results/task7_2_svm_sweep/experiments/svm_binary.json
+predictions      : /home/mukul/ME5411_project/results/task7_2_svm_sweep/experiments/svm_binary_test_predictions.csv
+
+Next step (optional): Figure 1 inference with the SVM baseline
+  python src/infer_chip_svm.py --model /home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_binary_svm.joblib --task6-dir <Task 6 output directory>

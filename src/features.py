@@ -147,7 +147,7 @@ def build_features(
 
     parts: list[np.ndarray] = []
     if feature_source in ("pixels", "both"):
-        parts.append(images.astype(np.float64))
+        parts.append(images.reshape(images.shape[0], -1).astype(np.float64))
     if feature_source in ("hog", "both"):
         hog_matrix = np.empty(
             (images.shape[0], hog_feature_length(image_size, hog_config)),
