@@ -1,0 +1,11 @@
+index,reference_character,x,y,width,height,area,connected_components,touches_roi_border,padding,binary_path,gray_foreground_path
+1,H,15,9,88,118,4559,1,False,8,data/processed/task6/char_01_binary.png,data/processed/task6/char_01_gray_foreground.png
+2,D,106,0,91,135,4954,1,True,8,data/processed/task6/char_02_binary.png,data/processed/task6/char_02_gray_foreground.png
+3,4,194,7,86,126,4227,1,False,8,data/processed/task6/char_03_binary.png,data/processed/task6/char_03_gray_foreground.png
+4,4,286,0,82,123,4151,1,True,8,data/processed/task6/char_04_binary.png,data/processed/task6/char_04_gray_foreground.png
+5,7,380,1,79,123,3026,1,False,8,data/processed/task6/char_05_binary.png,data/processed/task6/char_05_gray_foreground.png
+6,8,460,7,90,119,5397,1,False,8,data/processed/task6/char_06_binary.png,data/processed/task6/char_06_gray_foreground.png
+7,0,547,5,88,123,4387,1,False,8,data/processed/task6/char_07_binary.png,data/processed/task6/char_07_gray_foreground.png
+8,A,638,9,83,112,3686,1,False,8,data/processed/task6/char_08_binary.png,data/processed/task6/char_08_gray_foreground.png
+9,0,722,4,89,121,4483,1,False,8,data/processed/task6/char_09_binary.png,data/processed/task6/char_09_gray_foreground.png
+10,0,810,2,87,124,4513,1,False,8,data/processed/task6/char_10_binary.png,data/processed/task6/char_10_gray_foreground.png

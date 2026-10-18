@@ -1,0 +1,66 @@
+{
+ "config": {
+  "out_size": 32,
+  "crop": true,
+  "keep_aspect": true,
+  "binarize": false,
+  "margin": 0.12,
+  "augment": false,
+  "stroke_aug": false,
+  "head": "flatten",
+  "channels": [
+   32,
+   64,
+   128
+  ],
+  "hidden": 128,
+  "dropout": 0.3,
+  "epochs": 15,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 64,
+  "seed": [
+   42,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "device": "cpu",
+ "seeds": [
+  42,
+  1,
+  2,
+  3,
+  4
+ ],
+ "params": 356071,
+ "test_acc_mean": 0.9953880764904387,
+ "test_acc_std": 0.0012193185257974699,
+ "test_acc_per_seed": [
+  0.9961,
+  0.9955,
+  0.9961,
+  0.9933,
+  0.9961
+ ],
+ "chip_pred_per_seed": [
+  "HD44780A00",
+  "HD44780A00",
+  "HD44780A00",
+  "HD44780A00",
+  "HD44780A00"
+ ],
+ "chip_correct_per_seed": [
+  10,
+  10,
+  10,
+  10,
+  10
+ ],
+ "train_time_s_mean": 55.736000000000004,
+ "batched_ms_per_img_mean": 0.3154587808024046,
+ "single_ms_per_img_mean": 0.6485483390626712,
+ "model_file": "models/task7_cnn.pt"
+}
