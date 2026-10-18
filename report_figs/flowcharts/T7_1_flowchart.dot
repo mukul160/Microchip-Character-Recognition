@@ -1,0 +1,39 @@
+digraph T7_1 {
+  graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node  [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge  [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+
+  subgraph cluster_train {
+    label="Training (dataset_2026)"; fontname="Arial"; fontsize=10; color="#bbbbbb"; style="rounded";
+    ds    [label="dataset: 7 classes x 1016 images\n128 x 128, black on white", shape=parallelogram, fillcolor="#dde8f5"];
+    split [label="split.csv (shared with 7-2)\n75% train / 25% test, stratified, seed 42"];
+    val   [label="hold out 10% of train as validation\n(stratified, seed 42)"];
+    inv1  [label="invert: character white on black"];
+    ds -> split -> val -> inv1;
+  }
+
+  subgraph cluster_chip {
+    label="Microchip characters (Task 6 output)"; fontname="Arial"; fontsize=10; color="#bbbbbb"; style="rounded";
+    chip [label="10 binary crops in reading order\n(data/processed/task6)", shape=parallelogram, fillcolor="#dde8f5"];
+    inv2 [label="already white on black"];
+    chip -> inv2;
+  }
+
+  norm [label="normalize_char (same code for both sources):\ncrop to bounding box -> pad to square\n-> 12% margin -> resize to 32 x 32", fillcolor="#e8f2e0"];
+  inv1 -> norm; inv2 -> norm;
+
+  cnn  [label="CNN: 3 x [Conv 3x3 -> BatchNorm -> ReLU -> MaxPool 2]\n(32-64-128 channels) -> flatten 4x4x128\n-> Dropout -> FC 128 -> ReLU -> Dropout -> FC 7"];
+  trn  [label="train: Adam lr 1e-3, weight decay 1e-4, batch 64,\ncosine LR schedule, 15 epochs, cross-entropy"];
+  best [label="keep weights of the epoch with\nthe best validation accuracy"];
+  q1   [label="Sensitivity study\n(one factor at a time,\ncompared on validation)", shape=diamond, fillcolor="#fff3d6"];
+  save [label="models/task7_cnn.pt\n(weights + preprocessing config)", shape=parallelogram, fillcolor="#dde8f5"];
+  test [label="test set (1778 images):\naccuracy, confusion matrix, timing"];
+  pred [label="predict chip characters:\nargmax of softmax -> string", fillcolor="#e8f2e0"];
+  out  [label="predicted string + per-character\nconfidence (results/task7_cnn)", shape=parallelogram, fillcolor="#dde8f5"];
+
+  norm -> cnn -> trn -> best -> q1;
+  q1 -> trn [label=" change one setting", style=dashed];
+  q1 -> save [label=" final config"];
+  save -> test;
+  save -> pred -> out;
+}
