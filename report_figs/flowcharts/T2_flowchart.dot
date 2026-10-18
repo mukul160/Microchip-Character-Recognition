@@ -1,0 +1,16 @@
+digraph T2 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  start [label="Grayscale image (Task 1)", shape=parallelogram, fillcolor="#dde8f5"];
+  pad [label="Mirror-pad by r = k // 2"];
+  sum [label="Add up the k x k shifted copies\nof the padded image"];
+  div [label="Divide by k², round to 8-bit"];
+  chk [label="Check against cv2.blur\n(max difference 0)"];
+  k5 [label="5x5 result + zoomed view"];
+  sw [label="Size sweep: k = 3, 5, 9, 15, 25"];
+  me [label="Measure background std and\nedge strength for each result"];
+  cmp [label="Compare box vs Gaussian vs\nmedian at 5x5 and 9x9"];
+  q [label="Characters still intact?", shape=diamond, fillcolor="#fff3d6"];
+  end [label="5x5 box-filtered image\npassed to Task 3", shape=ellipse, fillcolor="#e0f0e0"];
+  start -> pad -> sum -> div -> chk -> k5 -> sw -> me -> cmp -> q; q -> end [label=" useful up to ~9x9;\n 5x5 chosen"];
+}

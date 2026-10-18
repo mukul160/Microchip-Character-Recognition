@@ -2,8 +2,8 @@
 __pycache__/
 *.pyc
 
-# Task 7 dataset: large, and every teammate downloads it from Canvas
-data/dataset_2026/
+# Task 7 dataset: the images are tracked in data/<class>/ (data/splits/split.csv refers to
+# those paths); only the downloaded zip is ignored
 data/dataset_2026.zip
 
 # Trained model weights (Task 7): large, and rebuilt by training
@@ -12,5 +12,6 @@ data/dataset_2026.zip
 
 # Editor/OS clutter
 .vscode/
-.DS_Store.ipynb_checkpoints/
+.DS_Store
+.ipynb_checkpoints/
 venv/
