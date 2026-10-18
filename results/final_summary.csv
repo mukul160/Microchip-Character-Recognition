@@ -1,0 +1,2 @@
+record_name,exp_name,stage,kind,record_file,representation,resolution,resize,polarity,normalization,hidden_sizes,activation,kernel,svm_C,svm_gamma,svm_C_initial,svm_gamma_initial,dropout,learning_rate,batch_size,epochs_trained,weight_decay,parameters,n_features,test_accuracy,macro_f1,n_test,training_seconds,test_infer_ms_per_sample,smoke_test
+pre_pad32,pre_pad32,final-test,mlp,pre_pad32_test.json,gray,32,aspect_pad,auto_dark_bg,unit,256,relu,,,,,,0.0,,,20,,264199,1024,0.989876,0.98988,1778,,0.00892,False

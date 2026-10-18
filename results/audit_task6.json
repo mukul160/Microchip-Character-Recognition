@@ -1,0 +1,220 @@
+{
+  "task6_dir": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-b-tasks-5-6\\ME5411_Project-member-b-tasks-5-6\\data\\processed\\task6",
+  "n_characters": 10,
+  "crops": [
+    {
+      "index": 1,
+      "reference_character": "H",
+      "file": "char_01_binary.png",
+      "width": 104,
+      "height": 134,
+      "aspect": 0.7761,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3271,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.3213
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 2,
+      "reference_character": "D",
+      "file": "char_02_binary.png",
+      "width": 107,
+      "height": 151,
+      "aspect": 0.7086,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3066,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.3037
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 3,
+      "reference_character": "4",
+      "file": "char_03_binary.png",
+      "width": 102,
+      "height": 142,
+      "aspect": 0.7183,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.2918,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.29
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 4,
+      "reference_character": "4",
+      "file": "char_04_binary.png",
+      "width": 98,
+      "height": 139,
+      "aspect": 0.705,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3047,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.2998
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 5,
+      "reference_character": "7",
+      "file": "char_05_binary.png",
+      "width": 95,
+      "height": 139,
+      "aspect": 0.6835,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.2292,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.2324
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 6,
+      "reference_character": "8",
+      "file": "char_06_binary.png",
+      "width": 106,
+      "height": 135,
+      "aspect": 0.7852,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3771,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.376
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 7,
+      "reference_character": "0",
+      "file": "char_07_binary.png",
+      "width": 104,
+      "height": 139,
+      "aspect": 0.7482,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3035,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.2959
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 8,
+      "reference_character": "A",
+      "file": "char_08_binary.png",
+      "width": 99,
+      "height": 128,
+      "aspect": 0.7734,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.2909,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.2881
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 9,
+      "reference_character": "0",
+      "file": "char_09_binary.png",
+      "width": 105,
+      "height": 137,
+      "aspect": 0.7664,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.3116,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.3105
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    },
+    {
+      "index": 10,
+      "reference_character": "0",
+      "file": "char_10_binary.png",
+      "width": 103,
+      "height": 140,
+      "aspect": 0.7357,
+      "mode": "L",
+      "raw_border_median": 0.0,
+      "raw_foreground_fraction": 0.313,
+      "raw_inferred_background": "black (bright character)",
+      "after_preprocessing": {
+        "border_median": 0.0,
+        "foreground_fraction": 0.3135
+      },
+      "sample_size_x_y": [
+        32,
+        32
+      ]
+    }
+  ],
+  "notes": [
+    "The dataset images are 128x128 with the character filling the frame; these crops are tight bounding boxes with 8 px of black padding and are not square. The domain gap in polarity and framing is reported here, not assumed away."
+  ],
+  "convention": "background = 0, character/foreground = 1",
+  "aspect_range": [
+    0.6835,
+    0.7852
+  ],
+  "convention_check": {
+    "expected_background": 0.0,
+    "expected_foreground": 1.0,
+    "all_crops_background_is_zero": true,
+    "passed": true
+  }
+}

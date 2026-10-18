@@ -1,0 +1,319 @@
+{
+  "dataset": {
+    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "classes": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ],
+    "counts": {
+      "0": 1016,
+      "4": 1016,
+      "7": 1016,
+      "8": 1016,
+      "A": 1016,
+      "D": 1016,
+      "H": 1016
+    },
+    "modes": {
+      "L": 203
+    },
+    "sizes": {
+      "128x128": 203
+    },
+    "problems": [],
+    "warnings": [],
+    "total": 7112,
+    "images_sampled": 203
+  },
+  "shared_split": {
+    "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
+    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "rows": 7112,
+    "per_class": {
+      "0": {
+        "train": 762,
+        "test": 254
+      },
+      "4": {
+        "train": 762,
+        "test": 254
+      },
+      "7": {
+        "train": 762,
+        "test": 254
+      },
+      "8": {
+        "train": 762,
+        "test": 254
+      },
+      "A": {
+        "train": 762,
+        "test": 254
+      },
+      "D": {
+        "train": 762,
+        "test": 254
+      },
+      "H": {
+        "train": 762,
+        "test": 254
+      }
+    },
+    "problems": [],
+    "warnings": [],
+    "n_train": 5334,
+    "n_test": 1778,
+    "train_fraction": 0.75
+  },
+  "class_intensity": {
+    "0": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.0969,
+        "max": 0.4078,
+        "mean": 0.2041
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.0986,
+          "max": 0.4102,
+          "mean": 0.2033
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "4": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.0772,
+        "max": 0.3106,
+        "mean": 0.1666
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.0684,
+          "max": 0.3164,
+          "mean": 0.1669
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "7": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.0626,
+        "max": 0.308,
+        "mean": 0.1395
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.0566,
+          "max": 0.3086,
+          "mean": 0.1394
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "8": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.087,
+        "max": 0.386,
+        "mean": 0.2075
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.084,
+          "max": 0.3906,
+          "mean": 0.208
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "A": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.0765,
+        "max": 0.3332,
+        "mean": 0.1848
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.0586,
+          "max": 0.333,
+          "mean": 0.1836
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "D": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.1021,
+        "max": 0.4493,
+        "mean": 0.2212
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.1006,
+          "max": 0.4551,
+          "mean": 0.2217
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    },
+    "H": {
+      "n_sampled": 100,
+      "raw_border_median": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "raw_dark_fraction": {
+        "min": 0.0739,
+        "max": 0.4036,
+        "mean": 0.211
+      },
+      "raw_polarity_note": "raw_border_median well above 0.5 means the stored image has a light background; raw_dark_fraction is then the character's area share",
+      "after_preprocessing": {
+        "border_median": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "foreground_fraction": {
+          "min": 0.0605,
+          "max": 0.4287,
+          "mean": 0.2131
+        },
+        "convention": "background = 0, character/foreground = 1"
+      }
+    }
+  },
+  "class_order": [
+    "0",
+    "4",
+    "7",
+    "8",
+    "A",
+    "D",
+    "H"
+  ],
+  "convention_check": {
+    "convention": "background = 0, character/foreground = 1",
+    "reference_config": {
+      "input_size": 32,
+      "resize": "direct",
+      "representation": "gray",
+      "threshold": null,
+      "threshold_source": "none",
+      "polarity": "auto_dark_bg",
+      "normalization": "unit"
+    },
+    "expected_background": 0.0,
+    "expected_foreground": 1.0,
+    "classes": {
+      "0": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "4": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "7": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "8": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "A": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "D": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      },
+      "H": {
+        "preprocessed_border_mean": 0.0,
+        "background_is_zero": true
+      }
+    },
+    "passed": true
+  },
+  "audit_note": "Programmatic audit of dataset_2026 only. Figure 1 / Task 6 crops are inspected separately for the domain gap and are never trained on."
+}

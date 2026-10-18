@@ -1,0 +1,324 @@
+{
+  "kind": "mlp",
+  "exp_name": "pre_pad32",
+  "checkpoint": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-d-task7-2\\ME5411_Project-task7-2\\models\\pre_pad32_final.pt",
+  "checkpoint_stage": "final",
+  "epochs_trained": 20,
+  "is_reportable_final_result": true,
+  "protocol_note": "This is the single official-test evaluation of a frozen final checkpoint. Selection of preprocessing, architecture and hyperparameters used validation metrics only; Figure 1 / Task 6 crops were not read by this script.",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "aspect_pad",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "mlp_config": {
+    "n_features": 1024,
+    "hidden_sizes": [
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.0,
+    "n_classes": 7
+  },
+  "parameter_count": 264199,
+  "parameter_count_note": "total trainable parameters of the MLP; for the SVM baseline the comparable quantity is the number of support vectors, which is recorded in its own result file",
+  "architecture_summary": [
+    {
+      "name": "net.0",
+      "type": "Linear",
+      "in_features": 1024,
+      "out_features": 256,
+      "parameters": 262400
+    },
+    {
+      "name": "net.1",
+      "type": "ReLU"
+    },
+    {
+      "name": "net.2",
+      "type": "Linear",
+      "in_features": 256,
+      "out_features": 7,
+      "parameters": 1799
+    }
+  ],
+  "test_set": {
+    "split_file": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data\\splits\\split.csv",
+    "n_samples": 1778,
+    "per_class_support": {
+      "0": 254,
+      "4": 254,
+      "7": 254,
+      "8": 254,
+      "A": 254,
+      "D": 254,
+      "H": 254
+    },
+    "limited_smoke_test": false,
+    "split_report": {
+      "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
+      "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "effectiveness": {
+    "accuracy": 0.989876,
+    "n_correct": 1760,
+    "macro_f1": 0.98988,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.988189,
+        "f1": 0.994059,
+        "support": 254,
+        "predicted": 251,
+        "correct": 251
+      },
+      "4": {
+        "precision": 1.0,
+        "recall": 0.992126,
+        "f1": 0.996047,
+        "support": 254,
+        "predicted": 252,
+        "correct": 252
+      },
+      "7": {
+        "precision": 0.996078,
+        "recall": 1.0,
+        "f1": 0.998035,
+        "support": 254,
+        "predicted": 255,
+        "correct": 254
+      },
+      "8": {
+        "precision": 0.992063,
+        "recall": 0.984252,
+        "f1": 0.988142,
+        "support": 254,
+        "predicted": 252,
+        "correct": 250
+      },
+      "A": {
+        "precision": 0.976378,
+        "recall": 0.976378,
+        "f1": 0.976378,
+        "support": 254,
+        "predicted": 254,
+        "correct": 248
+      },
+      "D": {
+        "precision": 0.984496,
+        "recall": 1.0,
+        "f1": 0.992188,
+        "support": 254,
+        "predicted": 258,
+        "correct": 254
+      },
+      "H": {
+        "precision": 0.980469,
+        "recall": 0.988189,
+        "f1": 0.984314,
+        "support": 254,
+        "predicted": 256,
+        "correct": 251
+      }
+    },
+    "largest_confusions": [
+      {
+        "true": "A",
+        "predicted": "H",
+        "count": 4,
+        "share_of_true_class": 0.015748
+      },
+      {
+        "true": "H",
+        "predicted": "A",
+        "count": 3,
+        "share_of_true_class": 0.011811
+      },
+      {
+        "true": "0",
+        "predicted": "D",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "4",
+        "predicted": "A",
+        "count": 2,
+        "share_of_true_class": 0.007874
+      },
+      {
+        "true": "0",
+        "predicted": "8",
+        "count": 1,
+        "share_of_true_class": 0.003937
+      }
+    ],
+    "confusion_matrix": [
+      [
+        251,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        252,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        250,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        248,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        254,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        251
+      ]
+    ],
+    "confusion_matrix_row_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ],
+    "confusion_matrix_col_order": [
+      "0",
+      "4",
+      "7",
+      "8",
+      "A",
+      "D",
+      "H"
+    ]
+  },
+  "efficiency": {
+    "batched": {
+      "mode": "batched",
+      "batch_size": 256,
+      "samples_timed": 1778,
+      "repeats": 3,
+      "warmup_batches": 5,
+      "device": "cuda",
+      "seconds_per_repeat": 0.01586,
+      "ms_per_sample": 0.00892,
+      "samples_per_second": 112107.812
+    },
+    "single_sample": {
+      "mode": "single_sample",
+      "batch_size": 1,
+      "samples_timed": 256,
+      "warmup_samples": 5,
+      "device": "cuda",
+      "total_seconds": 0.047405,
+      "ms_per_sample": 0.185175,
+      "samples_per_second": 5400.297
+    },
+    "timing_conditions": "Timing used the device reported in each block, the stated batch size, the stated number of warm-up batches and 3 timed repeats, with CUDA synchronisation inside the timed call when running on a GPU. Numbers measured on different devices or batch sizes are not directly comparable."
+  },
+  "error_gallery_count": 18,
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "torch_cuda_version": "13.0",
+    "cudnn_deterministic": false,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_count": 1
+  },
+  "figures": {
+    "confusion_matrix": "results\\figures\\pre_pad32_confusion_matrix.png",
+    "training_curves": "results\\figures\\pre_pad32_training_curves.png",
+    "errors": "results\\figures\\pre_pad32_test_errors.png"
+  },
+  "predictions_csv": "results\\experiments\\pre_pad32_test_predictions.csv",
+  "leakage_statement": "Evaluation used only rows marked 'test' in the shared split. Figure 1 / Task 6 crops were not read by this script."
+}

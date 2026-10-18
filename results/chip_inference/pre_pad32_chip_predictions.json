@@ -1,0 +1,166 @@
+{
+  "kind": "mlp_chip_inference",
+  "exp_name": "pre_pad32",
+  "checkpoint": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-d-task7-2\\ME5411_Project-task7-2\\models\\pre_pad32_final.pt",
+  "task6_dir": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-b-tasks-5-6\\ME5411_Project-member-b-tasks-5-6\\data\\processed\\task6",
+  "task6_metadata_reference": "HD44780A00",
+  "crop_kind": "binary",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "aspect_pad",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "mlp_config": {
+    "n_features": 1024,
+    "hidden_sizes": [
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.0,
+    "n_classes": 7
+  },
+  "parameter_count": 264199,
+  "class_order": [
+    "0",
+    "4",
+    "7",
+    "8",
+    "A",
+    "D",
+    "H"
+  ],
+  "n_characters": 10,
+  "predicted_string": "HD44780A00",
+  "predictions": [
+    {
+      "index": 1,
+      "source_file": "char_01_binary.png",
+      "reference_character": "H",
+      "touches_roi_border": "False",
+      "predicted_index": 6,
+      "predicted_character": "H",
+      "confidence": 1.0
+    },
+    {
+      "index": 2,
+      "source_file": "char_02_binary.png",
+      "reference_character": "D",
+      "touches_roi_border": "True",
+      "predicted_index": 5,
+      "predicted_character": "D",
+      "confidence": 0.956272
+    },
+    {
+      "index": 3,
+      "source_file": "char_03_binary.png",
+      "reference_character": "4",
+      "touches_roi_border": "False",
+      "predicted_index": 1,
+      "predicted_character": "4",
+      "confidence": 1.0
+    },
+    {
+      "index": 4,
+      "source_file": "char_04_binary.png",
+      "reference_character": "4",
+      "touches_roi_border": "True",
+      "predicted_index": 1,
+      "predicted_character": "4",
+      "confidence": 0.99996
+    },
+    {
+      "index": 5,
+      "source_file": "char_05_binary.png",
+      "reference_character": "7",
+      "touches_roi_border": "False",
+      "predicted_index": 2,
+      "predicted_character": "7",
+      "confidence": 1.0
+    },
+    {
+      "index": 6,
+      "source_file": "char_06_binary.png",
+      "reference_character": "8",
+      "touches_roi_border": "False",
+      "predicted_index": 3,
+      "predicted_character": "8",
+      "confidence": 0.851097
+    },
+    {
+      "index": 7,
+      "source_file": "char_07_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 0,
+      "predicted_character": "0",
+      "confidence": 0.99787
+    },
+    {
+      "index": 8,
+      "source_file": "char_08_binary.png",
+      "reference_character": "A",
+      "touches_roi_border": "False",
+      "predicted_index": 4,
+      "predicted_character": "A",
+      "confidence": 0.997559
+    },
+    {
+      "index": 9,
+      "source_file": "char_09_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 0,
+      "predicted_character": "0",
+      "confidence": 0.999146
+    },
+    {
+      "index": 10,
+      "source_file": "char_10_binary.png",
+      "reference_character": "0",
+      "touches_roi_border": "False",
+      "predicted_index": 0,
+      "predicted_character": "0",
+      "confidence": 0.999997
+    }
+  ],
+  "agreement_with_reference": {
+    "reference": "HD44780A00",
+    "predicted": "HD44780A00",
+    "comparable": true,
+    "n_characters": 10,
+    "n_correct": 10,
+    "character_accuracy": 1.0,
+    "per_position_match": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "inference_time_seconds": 0.104734,
+  "inference_timing_conditions": "single-crop forward passes (batch size 1) on the reported device, including preprocessing of the already-loaded arrays but excluding reading the PNG files from disk",
+  "leakage_statement": "The Figure 1 characters are inference-only. They were not used for training, fine-tuning or model selection, and the reference string was only compared after predictions were produced.",
+  "environment": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.2.6",
+    "device": "cuda",
+    "torch_cuda_version": "13.0",
+    "cudnn_deterministic": false,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_count": 1
+  },
+  "figure": "results\\figures\\pre_pad32_chip_predictions.png",
+  "csv": "results\\chip_inference\\pre_pad32_chip_predictions.csv"
+}
