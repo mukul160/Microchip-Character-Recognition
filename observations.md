@@ -69,8 +69,12 @@ does not rank the methods by usefulness.
 - 8.0 with 16x16 is the noisiest panel; the two effects compound.
 
 ## 8. Decision
-- Percentile stretch and CLAHE (2.0, 8x8) are the two closest candidates. The final choice is made after Task 4, based on which gives the cleaner binary image, not on
+- Percentile stretch and CLAHE (2.0, 8x8) were the two closest candidates. The choice was deferred to Task 4, to be based on which gives the cleaner binary image, not on
   which looks most contrast-enhanced.
+- Closed in the Task 4 follow-up (see "Task 4 follow-up checks" below, Fig. T4_07): **no contrast enhancement is used before binarization.**
+  The percentile stretch keeps the order of the pixel values, so Otsu's threshold just moves with it (107 -> 112) and the binary is
+  practically unchanged (219 px, 0.18%). Equalization and CLAHE both give a worse binary. Task 1 is therefore an analysis and display
+  step: it explains why the image is hard to threshold (overlapping character/background intensities), but none of the methods fixes that.
 - Implementation note for the report: histogram, stretching and equalization are our own code (equalization
   verified against OpenCV); CLAHE is a library call.
 
@@ -216,3 +220,81 @@ does not rank the methods by usefulness.
 - `T4_04_cleaned_blobs.png`: coloured, numbered blobs showing the 3 merged pairs, with its table
 - `T4_05_threshold_sweep_counts.png` and `T4_06_threshold_sweep_images.png`: threshold sensitivity
 - The printed lines: Otsu thresholds (ours vs cv2), saved-file check, and the bounding-box check
+## Task 4 follow-up checks
+
+Run after Tasks 5-6 and 7-2 existed. Neither check changes `data/processed/T4_binary_otsu107.png` or `T3_sub_smooth5.png`:
+Member B's code reads both by name and stores their SHA-256 hashes, and the files are still byte-identical to those hashes.
+
+### 1. Contrast enhancement before binarization (closes the Task 1 decision)
+
+Each Task 1 result was put through the same Task 4 steps (5x5 average on the full image, ROI crop, Otsu, specks < 500 px removed).
+
+| Enhancement | Otsu t | Specks | White blobs | Pixels differing from final |
+|---|---|---|---|---|
+| None (final) | 107 | 35 | 7 | 0 |
+| Percentile stretch | 112 | 35 | 7 | 219 (0.18%) |
+| Histogram equalization | 154 | 87 | 3 | 23,317 (18.98%) |
+| CLAHE (2.0, 8x8) | 117 | 54 | 7 | 2,873 (2.34%) |
+
+- Percentile stretch: t moves from 107 to 112, which is exactly 107 mapped through the stretch. A monotonic global mapping keeps the
+  order of the pixel values, so a single threshold splits them the same way before and after. Only the clipped tails and rounding differ.
+- Equalization: the binary falls apart. The crowded background values are spread over a wide range, and the slightly darker left part
+  of the image is pushed into the stroke range.
+- CLAHE: still 7 blobs, but more specks and thicker strokes. Local equalization amplifies the grain as well as the characters.
+- Decision: no enhancement before binarization. Contrast enhancement helps a human viewer, not the threshold.
+
+### 2. Characters touching the crop border (answers Member B's question on the Task 3 margin)
+
+- Task 6 flags the D (ID 2) and the second 4 (ID 4) as touching the ROI border, although the Task 3 profile gave top/bottom margins of 10/14 px.
+- Row widths show these are thin attachments, not clipped characters: the D4 blob is 4-5 px wide in its top 7 rows and bottom 2 rows,
+  and the second 4 has a 13 px grain cluster on the top row joined through a 3 px neck. Strokes are about 25 px wide.
+  They are bright grain in the gap between the two text lines, joined to the strokes by thresholding.
+- So the ROI does not need to change. Moving the top edge up is not possible anyway without letting `7M2` back in.
+
+### 3. Morphological opening to remove the attachments (Fig. T4_08)
+
+| Ellipse | White blobs | Touching top/bottom | Black blobs | Foreground kept |
+|---|---|---|---|---|
+| 3x3 | 7 | 2 | 11 | 99.8% |
+| 5x5 | 7 | 1 | 10 | 99.3% |
+| 7x7 | 7 | 0 | 10 | 99.1% |
+| 9x9 | 8 | 0 | 9 | 98.5% |
+| 11x11 | 8 | 0 | 7 | 97.5% |
+
+- 7x7 is the smallest element that removes every border contact while keeping all characters and all 9 counters
+  (black blobs 11 -> 10 only because the D4 blob no longer cuts the background in two).
+- 9x9 cuts open the loop of the 0 after the 8, and separates D from 4 only by eroding the strokes too, so it is not a usable splitter.
+- Downstream check, on a separate copy of the repository (nothing committed to the other branches): the 7x7-opened binary through
+  `src/member_b.py` (member-b/tasks-5-6), then Member D's chip inference with the frozen models (member-d/task7-2).
+
+| Input to Task 6 | Segments | Border contacts | MLP on chip | SVM on chip |
+|---|---|---|---|---|
+| Final binary (as committed) | 10 | IDs 2, 4 | HD44780A00 (10/10) | HD4A780A00 (9/10) |
+| 7x7-opened binary | 10 | none | HD44780A00 (10/10) | HDAA780A00 (8/10) |
+
+- The first row reproduces Member D's committed results, so the check is like for like.
+- The spur on the second 4 was **not** the cause of the SVM's 4 -> A error: removing it makes the SVM read both 4s as A.
+  The more likely cause is the font, whose 4 has a closed, pointed top much like an A. This is a point for the Task 7-3 discussion
+  (Member D), not a Task 4 problem.
+- Decision: opening not adopted. It is cosmetic for Task 6 (each character is padded with background anyway) and does not help recognition.
+
+### Learned Lessons
+- A visually plausible explanation (spur -> misclassification) failed when tested end to end. Checking the downstream effect
+  before changing a shared handoff file avoided invalidating Tasks 5-7 for no gain.
+- Judge preprocessing by its effect on the task (here, the binary image), not by how much it improves the look of the image.
+
+### Figures for the report
+- `T4_07_enhancement_before_binarization.png`: the four Task 1 options carried through the Task 4 pipeline
+- `T4_08_opening_sweep.png`: final binary vs 5x5 / 7x7 / 9x9 openings
+
+## Flowcharts (Tasks 1-4)
+
+Rendered in `report_figs/flowcharts/` (sources `*.dot`, render with `dot -Tpng`).
+
+## External libraries used in Tasks 1-4 (for the report's acknowledgements)
+
+| Library | Used for | Own implementation alongside? |
+|---|---|---|
+| OpenCV | image I/O, grayscale conversion, CLAHE, Gaussian and median blur (comparison only), connected components, morphological opening (follow-up only) | Histogram, stretching, equalization, box filter and Otsu are our own code; equalization, box filter and Otsu are checked against `cv2.equalizeHist`, `cv2.blur` and `cv2.threshold` (max difference 0 / same t) |
+| NumPy | array operations, percentiles, cumulative sums | - |
+| Matplotlib | all figures | - |

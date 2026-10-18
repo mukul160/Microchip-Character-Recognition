@@ -1,0 +1,13 @@
+digraph T3 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  start [label="Grayscale image and\n5x5 averaged image (full size)", shape=parallelogram, fillcolor="#dde8f5"];
+  roi [label="Choose ROI rows / columns\naround HD44780A00"];
+  crop [label="Crop both images\n(smooth first, then crop)"];
+  prof [label="Row and column profiles of the\naveraged crop, half-maximum extents"];
+  q [label="Margin >= ~10 px on all sides\nand 7M2 excluded?", shape=diamond, fillcolor="#fff3d6"];
+  adj [label="Adjust bounds\n(bottom 330 -> 340)"];
+  save [label="Save lossless PNG,\nreload and compare"];
+  end [label="T3_sub_original.png, T3_sub_smooth5.png\nrows 205-340, cols 45-955 (135 x 910)", shape=ellipse, fillcolor="#e0f0e0"];
+  start -> roi -> crop -> prof -> q; q -> adj [label=" no"]; adj -> crop; q -> save [label=" yes"]; save -> end;
+}

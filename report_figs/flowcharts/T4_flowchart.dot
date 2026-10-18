@@ -1,0 +1,17 @@
+digraph T4 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", margin="0.12,0.05"];
+  edge [fontname="Arial", fontsize=9, color="#555555", arrowsize=0.7];
+  start [label="T3_sub_smooth5.png\n(and original crop for comparison)", shape=parallelogram, fillcolor="#dde8f5"];
+  hist [label="Histograms of both crops"];
+  otsu [label="Otsu threshold (own code,\nchecked vs OpenCV): t = 107"];
+  uni [label="Background level in 3 x 10 blocks"];
+  q1 [label="Background uniform\nenough for one threshold?", shape=diamond, fillcolor="#fff3d6"];
+  bin [label="Binarize: pixel > t -> white"];
+  cc [label="Connected components:\nwhite blob and black hole areas"];
+  sp [label="Remove white blobs < 500 px\n(holes kept: all are real counters)"];
+  sw [label="Threshold sweep t = 80-140:\ncan any t give 10 blobs?"];
+  save [label="Save lossless PNG, reload and compare"];
+  fu [label="Follow-up checks (not adopted):\nenhancement before thresholding,\nmorphological opening"];
+  end [label="T4_binary_otsu107.png\n7 blobs (3 merged pairs) -> Task 5-6", shape=ellipse, fillcolor="#e0f0e0"];
+  start -> hist -> otsu -> uni -> q1; q1 -> bin [label=" yes (spread 10 vs\n gap 29-39 levels)"]; bin -> cc -> sp -> sw -> save -> end; save -> fu [style=dashed];
+}
