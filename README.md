@@ -63,7 +63,7 @@ All commands are run from the repository root. Notebooks: select the venv as the
 
 | Tasks | Code | Run guide | Owner |
 |-------|------|-----------|-------|
-| 1-4 | `notebooks/tasks_1_6.ipynb` (covers 1-4; filename kept because the Tasks 5-6 code refers to it) | this README | Mukul Yadav |
+| 1-4 | `notebooks/tasks_1_4.ipynb` | this README | Mukul Yadav |
 | 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | `MEMBER_B_RUN_GUIDE.md` | Yueyao Si |
 | 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
 | 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
@@ -71,7 +71,7 @@ All commands are run from the repository root. Notebooks: select the venv as the
 | 7-3 comparison | `python src/run_task7_comparison.py` | below | Mukul Yadav |
 
 Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can
-be run on its own. `tasks_1_6.ipynb` takes under 30 seconds.
+be run on its own. `tasks_1_4.ipynb` takes under 30 seconds.
 
 Quick check of the whole pipeline with the saved models (seconds):
 
@@ -92,7 +92,7 @@ python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib \
 | `data/processed/T4_binary_otsu107.png` | final binary: smoothed crop, Otsu t=107, white specks < 500 px removed; white = character |
 
 Tasks 5-6 read `T3_sub_smooth5.png` and `T4_binary_otsu107.png` by name and record their SHA-256
-hashes. Re-running `tasks_1_6.ipynb` reproduces them byte for byte. Do not change them without
+hashes. Re-running `tasks_1_4.ipynb` reproduces them byte for byte. Do not change them without
 telling the owners of Tasks 5-7, because all later results depend on them.
 
 ## Task 7-3: comparison on one computer
