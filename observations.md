@@ -223,7 +223,7 @@ does not rank the methods by usefulness.
 ## Task 4 follow-up checks
 
 Run after Tasks 5-6 and 7-2 existed. Neither check changes `data/processed/T4_binary_otsu107.png` or `T3_sub_smooth5.png`:
-Member B's code reads both by name and stores their SHA-256 hashes, and the files are still byte-identical to those hashes.
+Yueyao Si's Task 5-6 code reads both by name and stores their SHA-256 hashes, and the files are still byte-identical to those hashes.
 
 ### 1. Contrast enhancement before binarization (closes the Task 1 decision)
 
@@ -243,7 +243,7 @@ Each Task 1 result was put through the same Task 4 steps (5x5 average on the ful
 - CLAHE: still 7 blobs, but more specks and thicker strokes. Local equalization amplifies the grain as well as the characters.
 - Decision: no enhancement before binarization. Contrast enhancement helps a human viewer, not the threshold.
 
-### 2. Characters touching the crop border (answers Member B's question on the Task 3 margin)
+### 2. Characters touching the crop border (answers Yueyao Si's question on the Task 3 margin)
 
 - Task 6 flags the D (ID 2) and the second 4 (ID 4) as touching the ROI border, although the Task 3 profile gave top/bottom margins of 10/14 px.
 - Row widths show these are thin attachments, not clipped characters: the D4 blob is 4-5 px wide in its top 7 rows and bottom 2 rows,
@@ -265,17 +265,17 @@ Each Task 1 result was put through the same Task 4 steps (5x5 average on the ful
   (black blobs 11 -> 10 only because the D4 blob no longer cuts the background in two).
 - 9x9 cuts open the loop of the 0 after the 8, and separates D from 4 only by eroding the strokes too, so it is not a usable splitter.
 - Downstream check, on a separate copy of the repository (nothing committed to the other branches): the 7x7-opened binary through
-  `src/member_b.py` (member-b/tasks-5-6), then Member D's chip inference with the frozen models (member-d/task7-2).
+  `src/member_b.py` (member-b/tasks-5-6), then Yitian You's chip inference with the frozen models (member-d/task7-2).
 
 | Input to Task 6 | Segments | Border contacts | MLP on chip | SVM on chip |
 |---|---|---|---|---|
 | Final binary (as committed) | 10 | IDs 2, 4 | HD44780A00 (10/10) | HD4A780A00 (9/10) |
 | 7x7-opened binary | 10 | none | HD44780A00 (10/10) | HDAA780A00 (8/10) |
 
-- The first row reproduces Member D's committed results, so the check is like for like.
+- The first row reproduces Yitian You's committed results, so the check is like for like.
 - The spur on the second 4 was **not** the cause of the SVM's 4 -> A error: removing it makes the SVM read both 4s as A.
   The more likely cause is the font, whose 4 has a closed, pointed top much like an A. This is a point for the Task 7-3 discussion
-  (Member D), not a Task 4 problem.
+  (Yitian You), not a Task 4 problem.
 - Decision: opening not adopted. It is cosmetic for Task 6 (each character is padded with background anyway) and does not help recognition.
 
 ### Learned Lessons

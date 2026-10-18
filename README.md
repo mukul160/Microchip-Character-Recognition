@@ -1,6 +1,16 @@
 # ME5411 Group Project: Microchip Character Recognition
 
-Group <XX>: <names and student numbers>
+**Group 22**
+
+| Member | Name | Student number | Tasks |
+|--------|------|----------------|-------|
+| 1 | Mukul Yadav | <student number> | 1-4 |
+| 2 | Yueyao Si | <student number> | 5-6 |
+| 3 | Yan Wang | <student number> | 7-1 |
+| 4 | Yitian You | <student number> | 7-2 |
+
+Some file names and notes refer to the members as A-D (for example `MEMBER_B_RUN_GUIDE.md`,
+`src/member_b.py`): A = Mukul Yadav, B = Yueyao Si, C = Yan Wang, D = Yitian You.
 
 Image processing (Tasks 1-6) and CNN vs. non-CNN character classification (Task 7)
 on the microchip label image `Test_Image_2026.bmp`. Report due 2026-11-20, 23:59 SGT.
@@ -53,12 +63,12 @@ All commands are run from the repository root. Notebooks: select the venv as the
 
 | Tasks | Code | Run guide | Owner |
 |-------|------|-----------|-------|
-| 1-4 | `notebooks/tasks_1_6.ipynb` (covers 1-4; filename kept because the Tasks 5-6 code refers to it) | this README | Member A |
-| 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | `MEMBER_B_RUN_GUIDE.md` | Member B |
-| 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Member C |
-| 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Member C |
-| 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | `RUN_GUIDE.md` | Member D |
-| 7-3 comparison | `python src/run_task7_comparison.py` | below | Member A |
+| 1-4 | `notebooks/tasks_1_6.ipynb` (covers 1-4; filename kept because the Tasks 5-6 code refers to it) | this README | Mukul Yadav |
+| 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | `MEMBER_B_RUN_GUIDE.md` | Yueyao Si |
+| 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
+| 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
+| 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | `RUN_GUIDE.md` | Yitian You |
+| 7-3 comparison | `python src/run_task7_comparison.py` | below | Mukul Yadav |
 
 Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can
 be run on its own. `tasks_1_6.ipynb` takes under 30 seconds.
@@ -106,8 +116,8 @@ Results on an AMD Ryzen 9 8940HX laptop (16 PyTorch threads) with an RTX 5070 Ti
 | Inference, ms/image, batch 256, GPU | 0.0035 | 0.0002 | - |
 
 Inference times exclude image loading and resizing (0.09-0.18 ms/image, see `timing.csv`).
-Seed 42 reproduces Member D's committed MLP and SVM results exactly; CPU training of the CNN is
-not bit-identical across machines, so its per-seed numbers differ slightly from Member C's.
+Seed 42 reproduces Yitian You's committed MLP and SVM results exactly; CPU training of the CNN is
+not bit-identical across machines, so its per-seed numbers differ slightly from Yan Wang's.
 
 ## Development Environment
 
