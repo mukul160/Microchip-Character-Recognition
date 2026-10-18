@@ -6,9 +6,8 @@ __pycache__/
 # those paths); only the downloaded zip is ignored
 data/dataset_2026.zip
 
-# Trained model weights (Task 7): large, and rebuilt by training
-*.pt
-*.pth
+# Trained models (models/*.pt, *.joblib) ARE tracked: the chip predictions and the Task 7-3
+# comparison can then be reproduced without retraining.
 
 # Editor/OS clutter
 .vscode/

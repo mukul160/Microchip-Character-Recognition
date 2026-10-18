@@ -1,0 +1,48 @@
+========================================================================
+Task 7-2 evaluation: mlp_s4
+========================================================================
+checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s4_final.pt
+checkpoint stage : final
+epochs trained   : 20 (E*)
+trained on       : 5334 samples (full official 75%)
+device           : cpu
+preprocessing    : {'input_size': 32, 'resize': 'aspect_pad', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
+parameter count  : 264,199
+test samples     : 1778 (official 25% side of the shared split)
+
+experiment       : mlp_s4
+overall accuracy : 0.9865  (1754/1778)
+
+ class  support  precision   recall       f1
+     0      254     1.0000   0.9724   0.9860
+     4      254     0.9960   0.9921   0.9941
+     7      254     0.9961   1.0000   0.9980
+     8      254     0.9766   0.9843   0.9804
+     A      254     0.9802   0.9724   0.9763
+     D      254     0.9769   1.0000   0.9883
+     H      254     0.9804   0.9843   0.9823
+ macro                                0.9865
+
+confusion matrix (rows true, columns predicted)
+               0       4       7       8       A       D       H
+       0     247       0       0       4       0       2       1
+       4       0     252       0       0       2       0       0
+       7       0       0     254       0       0       0       0
+       8       0       0       1     250       0       3       0
+       A       0       1       0       1     247       1       4
+       D       0       0       0       0       0     254       0
+       H       0       0       0       1       3       0     250
+
+largest confusions
+  true 0 -> predicted 8: 4 (1.57% of the true 0 samples)
+  true A -> predicted H: 4 (1.57% of the true A samples)
+  true 8 -> predicted D: 3 (1.18% of the true 8 samples)
+  true H -> predicted A: 3 (1.18% of the true H samples)
+  true 0 -> predicted D: 2 (0.79% of the true 0 samples)
+
+batched inference: 0.0007 ms/sample (1355708.2 samples/s, batch 256, device cpu)
+single-sample    : 0.0289 ms/sample (34575.7 samples/s, batch 1, device cpu)
+
+result record    : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s4_test.json
+predictions      : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s4_test_predictions.csv
+figures          : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures

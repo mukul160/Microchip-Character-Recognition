@@ -1,0 +1,31 @@
+========================================================================
+Figure 1 inference (Task 7-2 MLP): mlp_s42
+========================================================================
+checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s42_final.pt
+task6 dir        : /home/mukul/ME5411_integration/data/processed/task6
+crop kind        : binary
+preprocessing    : {'input_size': 32, 'resize': 'aspect_pad', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
+Task 6 reference : HD44780A00 (stored by Tasks 1-6; manual check only)
+characters       : 10
+
+  # file                          pred       p  reference
+  1 char_01_binary.png               H   1.000  H
+  2 char_02_binary.png               D   0.954  D
+  3 char_03_binary.png               4   1.000  4
+  4 char_04_binary.png               4   1.000  4
+  5 char_05_binary.png               7   1.000  7
+  6 char_06_binary.png               8   0.867  8
+  7 char_07_binary.png               0   0.998  0
+  8 char_08_binary.png               A   0.998  A
+  9 char_09_binary.png               0   0.999  0
+ 10 char_10_binary.png               0   1.000  0
+
+predicted string : HD44780A00
+inference time   : 0.73 ms for 10 characters (0.07 ms/character, batch 1, device cpu)
+reference string : HD44780A00
+character match  : 10/10 (100.0%)
+NOTE: this comparison is for reporting only. The reference text was not used to select the model or its preprocessing.
+
+predictions csv  : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/chip_inference/mlp_s42_chip_predictions.csv
+predictions json : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/chip_inference/mlp_s42_chip_predictions.json
+figure           : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures/mlp_s42_chip_predictions.png

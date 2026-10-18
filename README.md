@@ -11,13 +11,16 @@ on the microchip label image `Test_Image_2026.bmp`. Report due 2026-11-20, 23:59
 data/
   Test_Image_2026.bmp       microchip image (Figure 1 of the brief), inference only
   0/ 4/ 7/ 8/ A/ D/ H/      Task 7 dataset, 1016 images per class (7112 in total)
-  processed/                outputs of Tasks 3-4, the inputs of Tasks 5-6 (see Handoff files)
+  splits/split.csv          shared 75/25 train/test split (Task 7-1 and 7-2 use the same file)
+  processed/                outputs of Tasks 3-4 (inputs of Tasks 5-6)
+  processed/task6/          the 10 segmented chip characters (inputs of Task 7 inference)
 notebooks/                  one notebook per task group
-report_figs/                figures saved by the notebooks, used in the report
-  flowcharts/               algorithm flowcharts (Graphviz .dot sources + rendered .png)
-src/                        helper scripts (check_env.py)
-observations.md             running notes for the report (Tasks 1-4)
-requirements.txt            shared Python packages for all tasks
+models/                     trained Task 7 models (tracked, so results reproduce without retraining)
+results/                    Task 7 result records (task7_cnn/, experiments/ for 7-2, task7_3_comparison/)
+report_figs/                figures used in the report (T<task>_..., flowcharts/)
+src/                        scripts (see the table below)
+observations*.md            each member's notes for the report
+requirements.txt            shared Python packages for ALL tasks
 ```
 
 ## Setup
@@ -29,30 +32,46 @@ pip install -r requirements.txt
 python src/check_env.py           # prints package versions and loads the test image
 ```
 
-Python 3.10 or newer. On a machine without a GPU the default (CPU) PyTorch build is enough.
-For CUDA, install PyTorch first with the command from https://pytorch.org/get-started/locally/,
-then run `pip install -r requirements.txt`.
+Python 3.10 or newer. On a machine without a GPU the default PyTorch build works on the CPU;
+for a smaller CPU-only install, run
+`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` first.
+For CUDA, install PyTorch first with the command from https://pytorch.org/get-started/locally/.
+
+`requirements.txt` covers every task. `requirements_member_b.txt` and `requirements_task7_cnn.txt`
+are the members' original per-task files, kept because their run guides refer to them.
 
 ## Data
 
-Everything is already in the repository: the microchip image `data/Test_Image_2026.bmp` and
-the Task 7 dataset (unzipped from `dataset_2026.zip` on Canvas) in `data/<class>/`.
+Everything is already in the repository: the microchip image, the Task 7 dataset
+(unzipped from `dataset_2026.zip` on Canvas) in `data/<class>/`, and the shared split.
 The microchip image is never used as training data.
 
 ## How to run
 
-Open a notebook in VS Code or Jupyter, select the venv as the kernel, and use
-**Restart -> Run All**. Each notebook saves its figures to `report_figs/`.
+All commands are run from the repository root. Notebooks: select the venv as the kernel and use
+**Restart -> Run All**.
 
-| Code | Tasks | Owner | Status |
-|------|-------|-------|--------|
-| `notebooks/tasks_1_6.ipynb` | 1-4 (filename kept because the Tasks 5-6 code refers to it) | Member A | Done |
-| `notebooks/tasks_5_6.ipynb`, `src/member_b.py` | 5-6 | Member B | Done, on branch `member-b/tasks-5-6` |
-| `src/make_split.py` -> `data/splits/split.csv` | 7: shared 75/25 split | Member C | Done, on branch `member-c/task7-cnn` |
-| <CNN code> | 7-1 | Member C | In progress |
-| `src/train.py`, `src/train_svm.py`, ... | 7-2 | Member D | Done, on branch `member-d/task7-2` |
+| Tasks | Code | Run guide | Owner |
+|-------|------|-----------|-------|
+| 1-4 | `notebooks/tasks_1_6.ipynb` (covers 1-4; filename kept because the Tasks 5-6 code refers to it) | this README | Member A |
+| 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | `MEMBER_B_RUN_GUIDE.md` | Member B |
+| 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Member C |
+| 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Member C |
+| 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | `RUN_GUIDE.md` | Member D |
+| 7-3 comparison | `python src/run_task7_comparison.py` | below | Member A |
 
-`tasks_1_6.ipynb` takes under 30 seconds and needs no other notebook first.
+Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can
+be run on its own. `tasks_1_6.ipynb` takes under 30 seconds.
+
+Quick check of the whole pipeline with the saved models (seconds):
+
+```bash
+python src/predict_cnn.py --cpu                                     # CNN  -> HD44780A00
+python src/infer_chip.py --checkpoint models/pre_pad32_final.pt \
+    --task6-dir data/processed/task6 --device cpu                  # MLP  -> HD44780A00
+python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib \
+    --task6-dir data/processed/task6                               # SVM  -> HD4A780A00
+```
 
 ## Handoff files (Tasks 3-4 -> Tasks 5-6)
 
@@ -66,16 +85,44 @@ Tasks 5-6 read `T3_sub_smooth5.png` and `T4_binary_otsu107.png` by name and reco
 hashes. Re-running `tasks_1_6.ipynb` reproduces them byte for byte. Do not change them without
 telling the owners of Tasks 5-7, because all later results depend on them.
 
+## Task 7-3: comparison on one computer
+
+`python src/run_task7_comparison.py` (about 7 minutes) runs the members' own training scripts,
+unchanged, for the final CNN, MLP and SVM with the same five seeds (42, 1, 2, 3, 4), all on the CPU.
+It then times the three seed-42 models with one shared procedure. Outputs go to
+`results/task7_3_comparison/` (the members' own results are not modified) and to
+`report_figs/T7_3_01_accuracy_seeds.png` and `T7_3_02_inference_time.png`.
+`--skip-train` re-times and re-summarises without retraining.
+
+Results on an AMD Ryzen 9 8940HX laptop (16 PyTorch threads) with an RTX 5070 Ti Laptop GPU:
+
+| | CNN (7-1) | MLP (7-2) | SVM on HOG (7-2) |
+|---|---|---|---|
+| Test accuracy, 5 seeds | 99.62 ± 0.05 % | 98.82 ± 0.14 % | 99.72 ± 0.00 % |
+| Chip `HD44780A00` 10/10 | 4 of 5 seeds (seed 4: D -> 0) | 5 of 5 seeds | 0 of 5 seeds (always 4 -> A) |
+| Size | 356,071 parameters | 264,199 parameters | 623-666 support vectors |
+| Training time (CPU, mean) | 17.6 s (15 epochs) | 22.6 s (20 epochs) | 8.9 s (incl. 9 x 3-fold CV grid) |
+| Inference, ms/image, batch 256, CPU | 0.091 | 0.0007 | 0.142 (0.076 HOG + 0.067 SVM) |
+| Inference, ms/image, batch 256, GPU | 0.0035 | 0.0002 | - |
+
+Inference times exclude image loading and resizing (0.09-0.18 ms/image, see `timing.csv`).
+Seed 42 reproduces Member D's committed MLP and SVM results exactly; CPU training of the CNN is
+not bit-identical across machines, so its per-seed numbers differ slightly from Member C's.
+
 ## Development Environment
 
-Tasks 1-4 were developed and tested with:
+All tasks were run together with:
 
 ```
-Python      3.14.4
-numpy       2.5.3
-matplotlib  3.11.2
-opencv      5.0.0
-sklearn     1.9.1
-torch       2.14.0+cu130 | CUDA available: True
-image       (367, 990), dtype uint8
+Python        3.14.4
+numpy         2.5.3
+opencv        5.0.0
+matplotlib    3.11.2
+pandas        3.0.6
+scikit-learn  1.9.1
+torch         2.14.0+cu130 | torchvision 0.29.0+cu130 | CUDA available: True
 ```
+
+`requirements.txt` was also checked in a fresh environment with CPU-only PyTorch 2.14.1:
+`src/member_b.py`, `src/make_split.py --check` and the three chip-inference commands above run
+there and reproduce the committed outputs.

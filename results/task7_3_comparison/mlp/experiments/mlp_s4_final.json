@@ -1,0 +1,288 @@
+{
+  "exp_name": "mlp_s4",
+  "record_name": "mlp_s4_final",
+  "kind": "mlp",
+  "stage": "final",
+  "is_final_candidate": true,
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "aspect_pad",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "preprocess_notes": {
+    "threshold_derivation": null,
+    "n_features": 1024
+  },
+  "mlp_config": {
+    "n_features": 1024,
+    "hidden_sizes": [
+      256
+    ],
+    "activation": "relu",
+    "dropout": 0.0,
+    "n_classes": 7
+  },
+  "architecture": "1024 -> 256 -> 7 (relu)",
+  "architecture_summary": [
+    {
+      "name": "net.0",
+      "type": "Linear",
+      "in_features": 1024,
+      "out_features": 256,
+      "parameters": 262400
+    },
+    {
+      "name": "net.1",
+      "type": "ReLU"
+    },
+    {
+      "name": "net.2",
+      "type": "Linear",
+      "in_features": 256,
+      "out_features": 7,
+      "parameters": 1799
+    }
+  ],
+  "training": {
+    "exp_name": "mlp_s4",
+    "stage": "final",
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "val_fraction": 0.0,
+    "seed": 4,
+    "device": "cpu",
+    "num_workers": 0,
+    "selection_source": "/home/mukul/ME5411_integration/results/experiments/pre_pad32.json",
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.614232,
+      "train_accuracy": 0.857705,
+      "epoch_seconds": 3.398,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.183558,
+      "train_accuracy": 0.949944,
+      "epoch_seconds": 1.005,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.126985,
+      "train_accuracy": 0.969816,
+      "epoch_seconds": 0.995,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.099714,
+      "train_accuracy": 0.977315,
+      "epoch_seconds": 0.994,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.082195,
+      "train_accuracy": 0.98144,
+      "epoch_seconds": 0.996,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.068387,
+      "train_accuracy": 0.985939,
+      "epoch_seconds": 0.996,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.053587,
+      "train_accuracy": 0.990439,
+      "epoch_seconds": 0.999,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.048325,
+      "train_accuracy": 0.991376,
+      "epoch_seconds": 0.994,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.039099,
+      "train_accuracy": 0.994751,
+      "epoch_seconds": 0.997,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.034549,
+      "train_accuracy": 0.994563,
+      "epoch_seconds": 0.997,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.028689,
+      "train_accuracy": 0.996813,
+      "epoch_seconds": 0.998,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.024737,
+      "train_accuracy": 0.997563,
+      "epoch_seconds": 0.993,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.022074,
+      "train_accuracy": 0.997375,
+      "epoch_seconds": 0.994,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.018721,
+      "train_accuracy": 0.998875,
+      "epoch_seconds": 0.993,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.016769,
+      "train_accuracy": 0.99925,
+      "epoch_seconds": 0.996,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.01482,
+      "train_accuracy": 0.998875,
+      "epoch_seconds": 0.989,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.013322,
+      "train_accuracy": 0.998875,
+      "epoch_seconds": 0.99,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.011834,
+      "train_accuracy": 0.999625,
+      "epoch_seconds": 0.989,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.009751,
+      "train_accuracy": 1.0,
+      "epoch_seconds": 0.992,
+      "selection_metric": "train_accuracy"
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.008724,
+      "train_accuracy": 0.999813,
+      "epoch_seconds": 0.992,
+      "selection_metric": "train_accuracy"
+    }
+  ],
+  "best_epoch": 19,
+  "best_selection_metric": 1.0,
+  "selection_metric": "train_accuracy",
+  "epochs_trained": 20,
+  "max_val_accuracy": null,
+  "max_val_loss": null,
+  "final_epoch_val_loss": null,
+  "parameter_count": 264199,
+  "timings": {
+    "training_total_seconds": 22.298,
+    "last_epoch_seconds": 0.992,
+    "steady_state_seconds_per_epoch": 0.994,
+    "timing_note": "wall clock around the epoch loop; the first epoch is cold (interpreter, data cache, cuDNN autotune) so the median of epochs 2..N is reported as the steady-state figure"
+  },
+  "data": {
+    "split_file": "/home/mukul/ME5411_integration/data/splits/split.csv",
+    "dataset_root": "/home/mukul/ME5411_integration/data",
+    "n_train": 5334,
+    "n_val": 0,
+    "n_test_in_split": 1778,
+    "split_report": {
+      "split_root": "/home/mukul/ME5411_integration",
+      "dataset_root": "/home/mukul/ME5411_integration/data",
+      "rows": 7112,
+      "per_class": {
+        "0": {
+          "train": 762,
+          "test": 254
+        },
+        "4": {
+          "train": 762,
+          "test": 254
+        },
+        "7": {
+          "train": 762,
+          "test": 254
+        },
+        "8": {
+          "train": 762,
+          "test": 254
+        },
+        "A": {
+          "train": 762,
+          "test": 254
+        },
+        "D": {
+          "train": 762,
+          "test": 254
+        },
+        "H": {
+          "train": 762,
+          "test": 254
+        }
+      },
+      "problems": [],
+      "warnings": [],
+      "n_train": 5334,
+      "n_test": 1778,
+      "train_fraction": 0.75
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3",
+    "device": "cpu",
+    "torch_cuda_version": "13.0",
+    "cudnn_deterministic": true
+  },
+  "checkpoint": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s4_final.pt",
+  "has_validation_subset": false,
+  "selection_protocol": {
+    "primary_metric": "val_accuracy on a validation subset carved out of the official 75% training portion",
+    "secondary_metric": "val_loss, recorded for convergence and overfitting diagnosis (not the primary ordering key)",
+    "official_test_used_for_selection": false,
+    "figure1_used_for_selection": false,
+    "note": "Every configuration comparison for Task 7-2 is made on this validation signal. The official 25% test set is read only by src/evaluate.py, after the final configuration is frozen."
+  },
+  "leakage_statement": "Training read dataset_2026 rows marked 'train' in the shared split only. The official test rows were not loaded by this script. Figure 1 / Task 6 crops were not read and did not influence selection.",
+  "materials": null
+}

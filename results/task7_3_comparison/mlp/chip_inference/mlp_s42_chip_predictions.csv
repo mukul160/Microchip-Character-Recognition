@@ -1,0 +1,11 @@
+index,source_file,predicted_index,predicted_character,confidence,reference_character,touches_roi_border
+1,char_01_binary.png,6,H,1.0,H,False
+2,char_02_binary.png,5,D,0.953633,D,True
+3,char_03_binary.png,1,4,1.0,4,False
+4,char_04_binary.png,1,4,0.999962,4,True
+5,char_05_binary.png,2,7,1.0,7,False
+6,char_06_binary.png,3,8,0.866945,8,False
+7,char_07_binary.png,0,0,0.997965,0,False
+8,char_08_binary.png,4,A,0.997772,A,False
+9,char_09_binary.png,0,0,0.999196,0,False
+10,char_10_binary.png,0,0,0.999997,0,False

@@ -1,0 +1,42 @@
+NOTE: --val-fraction 0.1 ignored in the final stage; the final retrain uses the whole official training portion.
+========================================================================
+Task 7-2 MLP training: mlp_s1  [stage: final]
+========================================================================
+device           : cpu
+preprocessing    : {'input_size': 32, 'resize': 'aspect_pad', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
+architecture     : 1024 -> 256 -> 7 (relu)
+epochs           : 20  (E* taken from results/experiments/pre_pad32.json)
+dataset root     : /home/mukul/ME5411_integration/data
+split root       : /home/mukul/ME5411_integration
+train rows       : 5334 (fitting on 5334)
+test rows        : 1778 in the shared split (not loaded here; only src/evaluate.py reads the test set)
+parameters       : 264,199
+epoch   1/20  train loss 0.6293 acc 0.8390  3.4s
+epoch   2/20  train loss 0.1804 acc 0.9528  1.0s
+epoch   3/20  train loss 0.1336 acc 0.9663  1.0s
+epoch   4/20  train loss 0.0993 acc 0.9799  1.0s
+epoch   5/20  train loss 0.0805 acc 0.9833  1.0s
+epoch   6/20  train loss 0.0668 acc 0.9861  1.0s
+epoch   7/20  train loss 0.0551 acc 0.9901  1.0s
+epoch   8/20  train loss 0.0488 acc 0.9914  1.0s
+epoch   9/20  train loss 0.0419 acc 0.9923  1.0s
+epoch  10/20  train loss 0.0353 acc 0.9949  1.0s
+epoch  11/20  train loss 0.0305 acc 0.9959  1.0s
+epoch  12/20  train loss 0.0261 acc 0.9970  1.0s
+epoch  13/20  train loss 0.0213 acc 0.9979  1.0s
+epoch  14/20  train loss 0.0185 acc 0.9985  1.0s
+epoch  15/20  train loss 0.0170 acc 0.9989  1.0s
+epoch  16/20  train loss 0.0142 acc 0.9994  1.0s
+epoch  17/20  train loss 0.0121 acc 0.9996  1.0s
+epoch  18/20  train loss 0.0112 acc 0.9994  1.1s
+epoch  19/20  train loss 0.0101 acc 0.9998  1.1s
+epoch  20/20  train loss 0.0092 acc 0.9998  1.1s
+
+training finished: 22.9s total, best epoch 19 (train_accuracy=0.9998)
+final stage: trained for exactly E* = 20 epochs on all 5334 official training samples, no validation, no early stopping. This is the checkpoint to evaluate on the test set, once.
+checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s1_final.pt
+experiment record: /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s1_final.json
+history record   : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s1_final_history.json
+
+This is the FINAL checkpoint. Evaluate it on the official test set exactly once:
+  python src/evaluate.py --checkpoint /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s1_final.pt --split-file data/splits/split.csv --dataset-root data

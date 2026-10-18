@@ -1,10 +1,13 @@
 # Shared requirements for all tasks (1-7). Python 3.10 or newer.
-# Only the packages the project code imports. Lower bounds are the oldest versions a group member
-# has run successfully; the exact versions tested on main are listed in README.md.
+# Only the packages the project code imports. Lower bounds come from the members' own
+# requirement files and environments; the versions tested together are listed in README.md.
 numpy>=2.2
-opencv-python>=5.0
-matplotlib>=3.10
-pillow
-scikit-learn
-torch>=2.0          # CPU build is enough for inference; see README for CUDA
-ipykernel           # to run the notebooks in VS Code / Jupyter
+opencv-python>=4.8
+matplotlib>=3.8
+pandas>=2.0          # Task 7-1
+pillow               # Task 7-2
+scikit-learn>=1.4    # Task 7-2 (SVM), Task 7-1 notebook
+joblib               # Task 7-2 (SVM model files)
+torch>=2.4           # Task 7; CPU build is enough, see README for CUDA
+torchvision>=0.19    # Task 7-1
+ipykernel            # to run the notebooks in VS Code / Jupyter
