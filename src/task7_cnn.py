@@ -129,9 +129,9 @@ class CharCNN(nn.Module):
 
     head = "gap"     : global average pooling -> one value per channel.
                        Few parameters, but WHERE a feature occurs is lost.
-    head = "flatten" : the feature map is resized to 4x4 and flattened, so the
-                       classifier still knows the spatial layout of the strokes
-                       (e.g. a bar in the middle vs at the top).
+    head = "flatten" : the feature map is brought to 4x4 (AdaptiveAvgPool2d(4): identity for a
+                       32x32 input, 2x2 averaging for 64x64, upsampling for 16x16) and flattened,
+                       so the classifier still knows the spatial layout of the strokes.
     """
 
     def __init__(self, n_classes=len(CLASSES), channels=(32, 64, 128), dropout=0.3,
@@ -247,7 +247,9 @@ def time_inference(model, X, device, batch_size=256, repeats=3, n_single=256):
 
 
 # ------------------------------------------------------- experiment / checkpoint
-# Final configuration, chosen in the sensitivity study (results/task7_cnn/).
+# Final configuration: fixed after the development stage (GAP head -> flatten head, 64 -> 32 px);
+# the sensitivity study (results/task7_cnn/) varies one setting at a time around it, and no variant
+# exceeded it on validation accuracy.
 DEFAULT_CONFIG = dict(
     # preprocessing (identical for dataset and chip characters)
     out_size=32, crop=True, keep_aspect=True, binarize=False, margin=0.12,

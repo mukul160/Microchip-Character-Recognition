@@ -1,8 +1,8 @@
 """Task 7-1 sensitivity study: preprocessing and hyperparameters of the CNN.
 
-One-factor-at-a-time: every experiment changes ONE setting of the baseline
-(DEFAULT_CONFIG in task7_cnn.py) and keeps everything else fixed, so a change
-in accuracy can be attributed to that setting.
+Variants of the baseline (DEFAULT_CONFIG in task7_cnn.py): 24 change ONE setting and keep
+everything else fixed; two (P_nocrop_stretch, P_aug_stroke) combine two changes.
+Without the bounding-box crop the margin is also 0 (see char_preprocess.normalize_char).
 
 Selection rule: configurations are compared on the VALIDATION set (10% of
 train). Test accuracy and the chip characters are recorded for every run but
@@ -12,6 +12,9 @@ Usage (from the repo root, me5411 environment):
     python src/run_cnn_experiments.py                 # all experiments (~1 h on CPU)
     python src/run_cnn_experiments.py --only base P_stretch
     python src/run_cnn_experiments.py --list
+    python src/run_cnn_experiments.py --only A_gap P_stretch P_nocrop P_aug P_size16 P_binarize --seed 1
+                                                  # seed repeats -> experiments/<name>_s1.json
+    python src/summarize_seed_repeats.py         # -> seed_repeats.csv (baseline repeats = final/seed_1, seed_2)
 Outputs:
     results/task7_cnn/experiments/<name>.json         one record per run
     results/task7_cnn/sensitivity_summary.csv         one row per run
@@ -79,6 +82,8 @@ def main():
     ap.add_argument("--only", nargs="*", help="run only these experiment names")
     ap.add_argument("--list", action="store_true", help="list experiments and exit")
     ap.add_argument("--cpu", action="store_true", help="force CPU (default: MPS/CUDA if available)")
+    ap.add_argument("--seed", type=int, help="run with this seed instead of 42; results get the suffix _s<seed> "
+                                             "and are not added to sensitivity_summary.csv")
     args = ap.parse_args()
 
     if args.list:
@@ -90,10 +95,12 @@ def main():
     todo = [e for e in EXPERIMENTS if not args.only or e[0] in args.only]
     for name, group, factor, value, overrides in todo:
         print(f"\n=== {name}: {factor} = {value} ===")
-        _, res = run_experiment(overrides, device=device, verbose=False)
+        cfg = {**overrides, **({"seed": args.seed} if args.seed is not None else {})}
+        out_name = name if args.seed is None else f"{name}_s{args.seed}"
+        _, res = run_experiment(cfg, device=device, verbose=False)
         res.pop("_arrays")
-        res.update(name=name, group=group, factor=factor, value=value, overrides=str(overrides))
-        (OUT_DIR / "experiments" / f"{name}.json").write_text(json.dumps(res, indent=1))
+        res.update(name=out_name, group=group, factor=factor, value=value, overrides=str(cfg))
+        (OUT_DIR / "experiments" / f"{out_name}.json").write_text(json.dumps(res, indent=1))
         print(f"val {res['best_val_acc']:.4f}  test {res['test_acc']:.4f}  "
               f"chip {res['chip_pred']} ({res['chip_correct']}/10)  {res['train_time_s']:.0f}s")
 
