@@ -72,6 +72,9 @@ Saves the seed-42 model to `models/task7_cnn.pt` and writes, per seed, `results/
 python src/run_cnn_experiments.py --list    # what will run
 python src/run_cnn_experiments.py           # all one-factor-at-a-time experiments (~1 h on a 2-core CPU, much less on MPS/CUDA)
 python src/run_cnn_experiments.py --only base P_stretch   # a subset
+python src/run_cnn_experiments.py --only A_gap P_stretch P_nocrop P_aug P_size16 P_binarize --seed 1
+                                            # seed repeats (also --seed 2) -> experiments/<name>_s1.json
+python src/summarize_seed_repeats.py        # -> seed_repeats.csv, seed_repeats_summary.csv
 ```
 
 Writes one JSON per experiment to `results/task7_cnn/experiments/` and the table
@@ -86,7 +89,7 @@ the flowchart is `report_figs/flowcharts/T7_1_flowchart.png` (source `.dot`; reb
 
 ## 7. Notes
 
-- **Reproducibility.** All randomness is seeded. On the same machine a run is repeatable; between CPU,
+- **Reproducibility.** All randomness is seeded. On the same machine with the same number of CPU threads a run is repeatable; between CPU,
   CUDA and Apple MPS the floating-point results differ slightly, so a re-trained model can differ from the
   committed one by a few test images. The committed results were produced on CPU (Linux, PyTorch 2.14.1).
 - **The microchip image is never used for training.** The reference string `HD44780A00` (from Task 6's
