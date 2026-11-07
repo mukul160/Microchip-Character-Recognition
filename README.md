@@ -4,10 +4,10 @@
 
 | Member | Name | Student number | Tasks |
 |--------|------|----------------|-------|
-| 1 | Mukul Yadav | <student number> | 1-4 |
-| 2 | Yueyao Si | <student number> | 5-6 |
-| 3 | Yan Wang | <student number> | 7-1 |
-| 4 | Yitian You | <student number> | 7-2 |
+| 1 | Mukul Yadav | A0352660H | 1-4 |
+| 2 | Yueyao Si | A0356949E | 5-6 |
+| 3 | Yan Wang | A0353639U | 7-1 |
+| 4 | Yitian You | A0352535E | 7-2 |
 
 Some file names and notes refer to the members as A-D (for example `MEMBER_B_RUN_GUIDE.md`,
 `src/member_b.py`): A = Mukul Yadav, B = Yueyao Si, C = Yan Wang, D = Yitian You.
@@ -32,7 +32,18 @@ report_figs/                figures used in the report (T<task>_...); flowcharts
 src/                        scripts (see the table below)
 observations*.md            each member's notes for the report
 requirements.txt            shared Python packages for ALL tasks
+quickstart.sh               one command: venv + install + environment check + the three quick-check commands
 ```
+
+## Quick start (Linux / macOS)
+
+```bash
+bash quickstart.sh          # creates venv/, installs requirements.txt, runs the checks below
+```
+
+It needs Python 3.10 or newer and an internet connection for `pip`. It installs the CPU build of
+PyTorch where one is available, and finishes by printing the three recognised strings
+(`HD44780A00`, `HD44780A00`, `HD4A780A00`). On Windows, follow the manual steps below.
 
 ## Setup
 
@@ -54,7 +65,7 @@ are the members' original per-task files, kept because their run guides refer to
 ## Data
 
 Everything is already in the repository: the microchip image, the Task 7 dataset
-(unzipped from `dataset_2026.zip` on Canvas) in `data/<class>/`, and the shared split.
+(unzipped from `dataset_2026_updated.zip` on Canvas) in `data/<class>/`, and the shared split.
 The microchip image is never used as training data.
 
 ## How to run
