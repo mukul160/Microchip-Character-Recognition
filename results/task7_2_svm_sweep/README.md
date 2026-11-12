@@ -23,7 +23,7 @@ records what was run and measured.
 | `figures/` | confusion matrices and error galleries written by the scripts |
 | `logs/` | console output of every run |
 | `models/` | the SVM bundles (not tracked by git; rebuilt by the script) |
-| `../../report_figs/T7_2_SVM_01_sweep.png` | CV / test accuracy and chip prediction per variant |
+| `../../report_figs/T7_2_SVM_01_sweep.png` | CV / test accuracy and chip prediction per variant (written when `run_svm_sweep.py` is run; not shipped, because the report uses the redrawn `T7_2_SVM_01_sweep_v2.png`) |
 
 ## Measured results
 | variant | CV acc | test acc | chip | `chip_kernel_min` |
