@@ -1,0 +1,13 @@
+{
+  "input_components": 2,
+  "estimated_single_width": 85.0,
+  "output_segments": 3,
+  "foreground_pixels": 11788,
+  "foreground_conserved": true,
+  "all_segments_single_component": true,
+  "border_touching_ids": [],
+  "contour_counts": {
+    "external_contours": 2,
+    "hole_contours": 0
+  }
+}

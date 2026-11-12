@@ -77,6 +77,7 @@ the prediction is not affected.
 | 7-1 | CNN | [2.4](#24-task-7-1-cnn) |
 | 7-2 | MLP and SVM (non-CNN) | [2.5](#25-task-7-2-mlp-and-svm) |
 | 7-3 | CNN vs MLP vs SVM on one computer | [2.6](#26-task-7-3-comparison) |
+| 7M2 | the upper line 7M2: Tasks 3-6 steps, then the three saved classifiers | [2.7](#27-the-upper-line-7m2) |
 
 ### 2.1 Tasks 1-4
 
@@ -241,6 +242,30 @@ procedure. Outputs go to `results/task7_3_comparison/` and to `report_figs/T7_3_
 99.72 % (SVM); the chip string is read fully by 4 of 5 CNN seeds, 5 of 5 MLP seeds and 0 of 5 SVM seeds.
 Timings depend on the computer.
 
+### 2.7 The upper line 7M2
+
+Task 7 asks for every character in Figure 1, which also contains the short line `7M2` above
+`HD44780A00`. The same Task 3-6 steps are applied to it, without changing the `HD44780A00` files.
+
+```bash
+jupyter nbconvert --to notebook --execute notebooks/tasks_1_4.ipynb --output-dir nb_out   # last cell: 7M2 crops
+python src/member_b.py --line 7M2               # Tasks 5-6 -> data/processed/task6_7M2/
+python src/predict_cnn.py --cpu --task6-dir data/processed/task6_7M2
+python src/infer_chip.py --checkpoint models/pre_pad32_final.pt \
+    --task6-dir data/processed/task6_7M2 --device cpu --tag pre_pad32_7M2
+python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib \
+    --task6-dir data/processed/task6_7M2 --tag svm_hog32_tuned_7M2
+```
+
+The notebook's last cell writes `data/processed/T3_sub_7M2_original.png`, `T3_sub_7M2_smooth5.png`,
+`T4_binary_7M2.png` and `report_figs/T3_03_7M2_roi_and_binary.png` (ROI rows 40-195, columns 280-580,
+Otsu t = 110). `member_b.py --line 7M2` writes three characters, `index.csv` and `metadata.json` to
+`data/processed/task6_7M2/` and the figure `report_figs/T6_05_7M2_segmentation.png`. Expected output of
+all three classifiers: `7H7`. The dataset has no `M` or `2` class, so only the `7` can be correct; the
+`M` is read as `H` and the `2` as `7`. Always pass `--tag` (and, for the CNN, `--task6-dir`) as shown,
+so that the `HD44780A00` results are not overwritten: the CNN writes
+`results/task7_cnn/chip_predictions_7M2.*`, the MLP and SVM `results/chip_inference/*_7M2_*`.
+
 ## 3. Run everything, in order
 
 ```bash
@@ -248,6 +273,7 @@ bash quickstart.sh                                    # setup + section 1
 source venv/bin/activate                              # Windows: venv\Scripts\activate
 jupyter nbconvert --to notebook --execute notebooks/tasks_1_4.ipynb --output-dir nb_out
 python src/member_b.py
+python src/member_b.py --line 7M2                     # upper line, see 2.7 for its three classifier commands
 python src/make_split.py --check
 python src/run_task7_comparison.py                    # retrains CNN, MLP and SVM, five seeds each
 python src/run_svm_sweep.py

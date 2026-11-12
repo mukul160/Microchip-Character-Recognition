@@ -71,9 +71,13 @@ def build_arrays(df, repo_root=REPO_ROOT, **prep):
     return X, y
 
 
-def load_chip_chars(repo_root=REPO_ROOT, kind="binary", **prep):
-    """Task 6 output -> X (10,H,W) uint8, reference labels (str) in reading order."""
-    task6 = Path(repo_root) / "data" / "processed" / "task6"
+def load_chip_chars(repo_root=REPO_ROOT, kind="binary", task6_dir="data/processed/task6", **prep):
+    """Task 6 output -> X (n,H,W) uint8, reference labels (str) in reading order.
+
+    task6_dir is relative to repo_root: data/processed/task6 (HD44780A00, default)
+    or data/processed/task6_7M2 (the upper line 7M2).
+    """
+    task6 = Path(repo_root) / task6_dir
     idx = pd.read_csv(task6 / "index.csv").sort_values("index")
     col = "binary_path" if kind == "binary" else "gray_foreground_path"
     X = np.stack([load_chip_char(Path(repo_root) / p, **prep) for p in idx[col]])

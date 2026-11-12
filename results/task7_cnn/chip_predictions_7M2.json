@@ -1,0 +1,16 @@
+{
+ "model": "models/task7_cnn.pt",
+ "crops": "data/processed/task6_7M2 (binary)",
+ "preprocessing": {
+  "out_size": 32,
+  "crop": true,
+  "keep_aspect": true,
+  "binarize": false,
+  "margin": 0.12
+ },
+ "predicted": "7H7",
+ "reference": "7M2",
+ "n_correct": 1,
+ "device": "cpu",
+ "note": "The chip image was not used for training; the reference string is only used for scoring."
+}

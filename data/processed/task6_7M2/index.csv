@@ -1,0 +1,4 @@
+index,reference_character,x,y,width,height,area,connected_components,touches_roi_border,padding,binary_path,gray_foreground_path
+1,7,22,16,80,120,2968,1,False,8,data/processed/task6_7M2/char_01_binary.png,data/processed/task6_7M2/char_01_gray_foreground.png
+2,M,100,21,89,113,4876,1,False,8,data/processed/task6_7M2/char_02_binary.png,data/processed/task6_7M2/char_02_gray_foreground.png
+3,2,190,17,85,122,3944,1,False,8,data/processed/task6_7M2/char_03_binary.png,data/processed/task6_7M2/char_03_gray_foreground.png

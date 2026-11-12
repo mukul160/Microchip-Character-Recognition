@@ -24,6 +24,7 @@ data/
   splits/split.csv          shared 75/25 train/test split (Task 7-1 and 7-2 use the same file)
   processed/                outputs of Tasks 3-4 (inputs of Tasks 5-6)
   processed/task6/          the 10 segmented chip characters (inputs of Task 7 inference)
+  processed/task6_7M2/      the 3 segmented characters of the upper line 7M2 (same steps)
 notebooks/                  one notebook per task group
 models/                     trained Task 7 models (tracked, so results reproduce without retraining)
 results/                    Task 7 result records (task7_cnn/, experiments/ for 7-2, task7_2_svm_sweep/,
@@ -83,6 +84,7 @@ All commands are run from the repository root. Notebooks: select the venv as the
 | 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | 2.5 | Yitian You |
 | 7-2 SVM sensitivity | `python src/run_svm_sweep.py` | 2.5 (details: `results/task7_2_svm_sweep/README.md`) | Mukul Yadav |
 | 7-3 comparison | `python src/run_task7_comparison.py` | 2.6 (summary below) | Mukul Yadav |
+| Upper line 7M2 | `tasks_1_4.ipynb` (last cell), `python src/member_b.py --line 7M2`, the three classifiers with `--task6-dir data/processed/task6_7M2` | 2.7 | Mukul Yadav |
 
 Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can
 be run on its own. `tasks_1_4.ipynb` takes under 30 seconds.

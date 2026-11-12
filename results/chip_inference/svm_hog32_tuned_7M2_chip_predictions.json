@@ -1,0 +1,86 @@
+{
+  "kind": "svm_chip_inference",
+  "optional": true,
+  "exp_name": "svm_hog32_tuned_7M2",
+  "model_bundle": "models/svm_hog32_tuned_svm.joblib",
+  "task6_dir": "data/processed/task6_7M2",
+  "task6_metadata_reference": "7M2",
+  "crop_kind": "binary",
+  "preprocess_config": {
+    "input_size": 32,
+    "resize": "direct",
+    "representation": "gray",
+    "threshold": null,
+    "threshold_source": "none",
+    "polarity": "auto_dark_bg",
+    "normalization": "unit"
+  },
+  "feature_config": {
+    "feature_source": "hog",
+    "input_size": 32,
+    "hog": {
+      "cell": 8,
+      "block": 2,
+      "n_bins": 9
+    }
+  },
+  "class_order": [
+    "0",
+    "4",
+    "7",
+    "8",
+    "A",
+    "D",
+    "H"
+  ],
+  "n_characters": 3,
+  "predicted_string": "7H7",
+  "predictions": [
+    {
+      "index": 1,
+      "source_file": "char_01_binary.png",
+      "reference_character": "7",
+      "touches_roi_border": "False",
+      "predicted_index": 2,
+      "predicted_character": "7",
+      "confidence": null
+    },
+    {
+      "index": 2,
+      "source_file": "char_02_binary.png",
+      "reference_character": "M",
+      "touches_roi_border": "False",
+      "predicted_index": 6,
+      "predicted_character": "H",
+      "confidence": null
+    },
+    {
+      "index": 3,
+      "source_file": "char_03_binary.png",
+      "reference_character": "2",
+      "touches_roi_border": "False",
+      "predicted_index": 2,
+      "predicted_character": "7",
+      "confidence": null
+    }
+  ],
+  "agreement_with_reference": {
+    "reference": "7M2",
+    "predicted": "7H7",
+    "comparable": true,
+    "n_characters": 3,
+    "n_correct": 1,
+    "character_accuracy": 0.333333,
+    "per_position_match": [
+      true,
+      false,
+      false
+    ]
+  },
+  "inference_time_seconds": 0.007403,
+  "inference_timing_conditions": "batched scikit-learn predict on all Task 6 characters at once, on CPU, including HOG extraction for those characters",
+  "confidence_note": "SVC(probability=False) provides no calibrated probability, so no confidence value is reported instead of fabricating one",
+  "leakage_statement": "The Figure 1 characters are inference-only and were not used for training, tuning or model selection.",
+  "figure": "results/figures/svm_hog32_tuned_7M2_chip_predictions.png",
+  "csv": "results/chip_inference/svm_hog32_tuned_7M2_chip_predictions.csv"
+}

@@ -7,10 +7,11 @@ is read from the checkpoint, so it always matches how the model was trained.
 Usage (from the repo root, me5411 environment):
     python src/predict_cnn.py                              # Task 6 binary crops
     python src/predict_cnn.py --kind gray                  # Task 6 gray-foreground crops
+    python src/predict_cnn.py --task6-dir data/processed/task6_7M2   # the upper line 7M2
     python src/predict_cnn.py --images a.png b.png         # any images, white char on black
     python src/predict_cnn.py --images x.png --dark-on-light   # black char on white
 Outputs (Task 6 mode only):
-    results/task7_cnn/chip_predictions.csv / .json
+    results/task7_cnn/chip_predictions.csv / .json      (chip_predictions_7M2.* for the 7M2 line)
 """
 
 import argparse
@@ -32,6 +33,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=str(REPO_ROOT / "models" / "task7_cnn.pt"))
     ap.add_argument("--kind", choices=["binary", "gray"], default="binary", help="which Task 6 crops")
+    ap.add_argument("--task6-dir", default="data/processed/task6",
+                    help="Task 6 output folder, relative to the repository root "
+                         "(data/processed/task6_7M2 for the upper line 7M2)")
     ap.add_argument("--images", nargs="+", help="classify these images instead of the Task 6 crops")
     ap.add_argument("--dark-on-light", action="store_true", help="--images are black text on white")
     ap.add_argument("--cpu", action="store_true")
@@ -47,7 +51,7 @@ def main():
                       for p in args.images])
         ref = None
     else:
-        X, ref = load_chip_chars(REPO_ROOT, kind=args.kind, **prep)
+        X, ref = load_chip_chars(REPO_ROOT, kind=args.kind, task6_dir=args.task6_dir, **prep)
         names = [f"char_{i + 1:02d}" for i in range(len(X))]
 
     with torch.no_grad():
@@ -70,10 +74,13 @@ def main():
         out = REPO_ROOT / "results" / "task7_cnn"
         out.mkdir(parents=True, exist_ok=True)
         suffix = "" if args.kind == "binary" else f"_{args.kind}"
+        line = Path(args.task6_dir).name
+        if line != "task6":                                  # e.g. task6_7M2 -> _7M2
+            suffix += "_" + line.removeprefix("task6_")
         df.to_csv(out / f"chip_predictions{suffix}.csv", index=False)
         (out / f"chip_predictions{suffix}.json").write_text(json.dumps(dict(
             model=str(Path(args.model).resolve().relative_to(REPO_ROOT)) if Path(args.model).resolve().is_relative_to(REPO_ROOT) else args.model,
-            crops=f"data/processed/task6 ({args.kind})", preprocessing=prep, predicted="".join(pred),
+            crops=f"{args.task6_dir} ({args.kind})", preprocessing=prep, predicted="".join(pred),
             reference="".join(ref), n_correct=n_ok, device=str(device),
             note="The chip image was not used for training; the reference string is only used for scoring."),
             indent=1))

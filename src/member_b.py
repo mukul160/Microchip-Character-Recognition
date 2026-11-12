@@ -2,6 +2,11 @@
 
 Coordinates refer to the Task 3 ROI, not the full photograph. Recognition is
 left to Task 7: the segmentation algorithm does not use the reference string.
+
+Two text lines are supported (``--line``). ``HD44780A00`` (default) is the line
+required by Tasks 3-6 and writes ``data/processed/task6/``. ``7M2`` applies the
+same, unchanged algorithm to the upper line (crops made in notebooks/tasks_1_4.ipynb)
+and writes ``data/processed/task6_7M2/``, so that Task 7 can also be run on it.
 """
 from pathlib import Path
 import argparse
@@ -15,9 +20,17 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = "HD44780A00"  # display/manual verification only; never used by segment()
 
-def load_inputs(root=ROOT):
-    paths = [root / "data/processed" / name for name in
-             ("T4_binary_otsu107.png", "T3_sub_smooth5.png")]
+# Per text line: Task 4 binary and Task 3 smoothed crop (in data/processed/), output
+# folder, ROI origin (x, y) in the full image, and the reference string (manual check only).
+LINES = {
+    "HD44780A00": dict(inputs=("T4_binary_otsu107.png", "T3_sub_smooth5.png"),
+                       out="data/processed/task6", roi_origin=[45, 205], reference="HD44780A00"),
+    "7M2": dict(inputs=("T4_binary_7M2.png", "T3_sub_7M2_smooth5.png"),
+                out="data/processed/task6_7M2", roi_origin=[280, 40], reference="7M2"),
+}
+
+def load_inputs(root=ROOT, line="HD44780A00"):
+    paths = [root / "data/processed" / name for name in LINES[line]["inputs"]]
     images = [cv2.imread(str(p), cv2.IMREAD_GRAYSCALE) for p in paths]
     if any(im is None for im in images):
         raise FileNotFoundError("Run Tasks 1-4 first. Required files: " + str(paths))
@@ -119,8 +132,11 @@ def seam_contacts(binary, decision, path):
     # Horizontal foreground adjacencies crossing the boundary (not an accuracy metric).
     return int(np.sum(local[np.arange(h), p-1] & local[np.arange(h), p]))
 
-def export_characters(binary, gray, masks, decisions, root=ROOT, padding=8):
-    out = root / "data/processed/task6"
+def export_characters(binary, gray, masks, decisions, root=ROOT, padding=8, line="HD44780A00"):
+    cfg = LINES[line]
+    reference = cfg["reference"]
+    out_rel = cfg["out"]
+    out = root / out_rel
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for i, mask in enumerate(masks, 1):
@@ -139,28 +155,30 @@ def export_characters(binary, gray, masks, decisions, root=ROOT, padding=8):
             if not np.array_equal(cv2.imread(str(out/name),0), im):
                 raise AssertionError("PNG round-trip failed.")
         _,st,ids = components(mask)
-        rows.append(dict(index=i, reference_character=REFERENCE[i-1] if len(masks)==len(REFERENCE) else '',
+        rows.append(dict(index=i, reference_character=reference[i-1] if len(masks)==len(reference) else '',
                          x=x,y=y,width=w,height=h,area=int(mask.sum()),
                          connected_components=len(ids),
                          touches_roi_border=bool(x==0 or y==0 or x+w==binary.shape[1] or y+h==binary.shape[0]),
-                         padding=padding,binary_path=f"data/processed/task6/{names[0]}",
-                         gray_foreground_path=f"data/processed/task6/{names[1]}"))
+                         padding=padding,binary_path=f"{out_rel}/{names[0]}",
+                         gray_foreground_path=f"{out_rel}/{names[1]}"))
     with (out/'index.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     label_image=np.zeros(binary.shape,np.uint8)
     for i,m in enumerate(masks,1): label_image[m]=i
     cv2.imwrite(str(out/'labels.png'),label_image)
     metadata=dict(coordinate_system='Task 3 ROI; x/y are 0-based; width/height extents are exclusive',
-                  roi_origin_in_full_image=[45,205], roi_shape=list(binary.shape),
+                  roi_origin_in_full_image=cfg["roi_origin"], roi_shape=list(binary.shape),
                   foreground=255,background=0,reading_order='left to right',
-                  reference_string=REFERENCE,reference_use='manual check only, not a classifier prediction',
+                  reference_string=reference,reference_use='manual check only, not a classifier prediction',
                   segmentation_parameters=dict(band_fraction=.05,centre_weight=.2,step_weight=.05),
                   limitations=['Width-guided assumption: roughly equal widths and at most two characters per component.',
-                               'Original Task 4 D4 component touches top/bottom; padding cannot recover clipped source pixels.',
+                               ('Original Task 4 D4 component touches top/bottom; padding cannot recover clipped source pixels.'
+                                if line == "HD44780A00" else
+                                'The Task 7 dataset has no M or 2 class; only the 7 of this line can be classified correctly.'),
                                'No pixel-level ground-truth masks; counts and conservation do not establish segmentation accuracy.',
                                'Classifiers must validate input polarity, sizing and domain mismatch against their training data.'],
                   input_sha256={name:hashlib.sha256((root/'data/processed'/name).read_bytes()).hexdigest()
-                                for name in ['T4_binary_otsu107.png','T3_sub_smooth5.png']},
+                                for name in cfg["inputs"]},
                   environment=dict(python=platform.python_version(),numpy=np.__version__,opencv=cv2.__version__),
                   components=decisions,characters=rows)
     (out/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
@@ -233,23 +251,54 @@ def make_figures(binary, masks, decisions, root=ROOT):
     cv2.imwrite(str(root/'data/processed/T5_outline.png'),outline.astype(np.uint8)*255)
     return dict(external_contours=outer,hole_contours=inner),sensitivity
 
-def run(root=ROOT):
-    binary,gray=load_inputs(root)
+def make_figures_7m2(binary, masks, decisions, root=ROOT):
+    """One compact figure for the 7M2 line: binary, outline, seam and labelled crops."""
+    import matplotlib.pyplot as plt
+    fig_dir=root/'report_figs';fig_dir.mkdir(exist_ok=True)
+    outline=inner_outline(binary)
+    contours,hierarchy=cv2.findContours(binary.astype(np.uint8),cv2.RETR_TREE,cv2.CHAIN_APPROX_SIMPLE)
+    outer=int(sum(hierarchy[0,k,3]<0 for k in range(len(contours))));inner=len(contours)-outer
+    reference=LINES['7M2']['reference']
+    fig=plt.figure(figsize=(12,2.6))
+    grid=fig.add_gridspec(1,3+len(masks),width_ratios=[2.2,2.2,1.6]+[0.8]*len(masks))
+    ax=fig.add_subplot(grid[0]);ax.imshow(binary,cmap='gray');ax.set_title('Task 4: binary');ax.axis('off')
+    ax=fig.add_subplot(grid[1]);ax.imshow(outline,cmap='gray')
+    ax.set_title(f'Task 5: outline ({outer} external, {inner} hole)');ax.axis('off')
+    merged=[d for d in decisions if d['seam'] is not None]
+    ax=fig.add_subplot(grid[2])
+    if merged:
+        d=merged[0];x,y,w,h=d['bbox'];ax.imshow(binary[y:y+h,x:x+w],cmap='gray')
+        ax.plot(np.asarray(d['seam'])-x-.5,np.arange(h),color='red',lw=1);ax.set_title('Task 6: seam')
+    ax.axis('off')
+    for i,m in enumerate(masks):
+        yy,xx=np.nonzero(m);crop=m[yy.min():yy.max()+1,xx.min():xx.max()+1]
+        ax=fig.add_subplot(grid[3+i]);ax.imshow(np.pad(crop,8),cmap='gray',vmin=0,vmax=1)
+        ax.set_title(f'{i+1:02d}: {reference[i] if len(masks)==len(reference) else "?"}');ax.axis('off')
+    fig.tight_layout();fig.savefig(fig_dir/'T6_05_7M2_segmentation.png',dpi=180,bbox_inches='tight');plt.close(fig)
+    return dict(external_contours=outer,hole_contours=inner),[]
+
+def run(root=ROOT, line="HD44780A00"):
+    binary,gray=load_inputs(root,line)
     masks,decisions,width=segment(binary)
-    rows=export_characters(binary,gray,masks,decisions,root)
-    contours,sensitivity=make_figures(binary,masks,decisions,root)
+    rows=export_characters(binary,gray,masks,decisions,root,line=line)
+    if line=="HD44780A00":
+        contours,sensitivity=make_figures(binary,masks,decisions,root)
+    else:
+        contours,sensitivity=make_figures_7m2(binary,masks,decisions,root)
     summary=dict(input_components=len(decisions),estimated_single_width=width,
                  output_segments=len(masks),foreground_pixels=int(binary.sum()),
                  foreground_conserved=True,all_segments_single_component=all(r['connected_components']==1 for r in rows),
                  border_touching_ids=[r['index'] for r in rows if r['touches_roi_border']],
                  contour_counts=contours)
-    (root/'data/processed/task6/validation.json').write_text(json.dumps(summary,indent=2)+'\n')
+    (root/LINES[line]['out']/'validation.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary,rows,sensitivity
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--line',choices=list(LINES),default='HD44780A00',
+                        help='text line to segment (default: HD44780A00, the Tasks 3-6 line)')
     args=parser.parse_args()
-    summary,rows,_=run(args.root)
+    summary,rows,_=run(args.root,args.line)
     print(json.dumps(summary,indent=2))
-    print('Exports: data/processed/task6/index.csv and char_XX_*.png')
+    print(f"Exports: {LINES[args.line]['out']}/index.csv and char_XX_*.png")
