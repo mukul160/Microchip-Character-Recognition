@@ -1,7 +1,7 @@
 {
   "kind": "mlp",
   "exp_name": "mlp_s2",
-  "checkpoint": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s2_final.pt",
+  "checkpoint": "results/task7_3_comparison/mlp/models/mlp_s2_final.pt",
   "checkpoint_stage": "final",
   "epochs_trained": 20,
   "is_reportable_final_result": true,
@@ -47,7 +47,7 @@
     }
   ],
   "test_set": {
-    "split_file": "/home/mukul/ME5411_integration/data/splits/split.csv",
+    "split_file": "data/splits/split.csv",
     "n_samples": 1778,
     "per_class_support": {
       "0": 254,
@@ -60,8 +60,8 @@
     },
     "limited_smoke_test": false,
     "split_report": {
-      "split_root": "/home/mukul/ME5411_integration",
-      "dataset_root": "/home/mukul/ME5411_integration/data",
+      "split_root": ".",
+      "dataset_root": "data",
       "rows": 7112,
       "per_class": {
         "0": {
@@ -313,10 +313,10 @@
     "cudnn_deterministic": false
   },
   "figures": {
-    "confusion_matrix": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures/mlp_s2_confusion_matrix.png",
+    "confusion_matrix": "results/task7_3_comparison/mlp/figures/mlp_s2_confusion_matrix.png",
     "training_curves": null,
-    "errors": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures/mlp_s2_test_errors.png"
+    "errors": "results/task7_3_comparison/mlp/figures/mlp_s2_test_errors.png"
   },
-  "predictions_csv": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s2_test_predictions.csv",
+  "predictions_csv": "results/task7_3_comparison/mlp/experiments/mlp_s2_test_predictions.csv",
   "leakage_statement": "Evaluation used only rows marked 'test' in the shared split. Figure 1 / Task 6 crops were not read by this script."
 }

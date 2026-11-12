@@ -31,8 +31,7 @@ arch_w512         arch_512_256  lr_1e-4      lr_3e-3
 
 No record exists for a hidden-layer-free model (`arch_linear`), for dropout, for
 weight decay, or for batch-size sweeps. Those are supported by the code but were
-**not executed**, so they are not results and `RUN_GUIDE.md` marks them as optional
-examples.
+**not executed**, so they are not results and `RUN_GUIDE.md` does not list them.
 
 ## Key narrative files
 

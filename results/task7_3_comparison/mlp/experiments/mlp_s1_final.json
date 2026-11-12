@@ -58,7 +58,7 @@
     "seed": 1,
     "device": "cpu",
     "num_workers": 0,
-    "selection_source": "/home/mukul/ME5411_integration/results/experiments/pre_pad32.json",
+    "selection_source": "results/experiments/pre_pad32.json",
     "optimizer": "Adam",
     "loss": "CrossEntropyLoss"
   },
@@ -219,14 +219,14 @@
     "timing_note": "wall clock around the epoch loop; the first epoch is cold (interpreter, data cache, cuDNN autotune) so the median of epochs 2..N is reported as the steady-state figure"
   },
   "data": {
-    "split_file": "/home/mukul/ME5411_integration/data/splits/split.csv",
-    "dataset_root": "/home/mukul/ME5411_integration/data",
+    "split_file": "data/splits/split.csv",
+    "dataset_root": "data",
     "n_train": 5334,
     "n_val": 0,
     "n_test_in_split": 1778,
     "split_report": {
-      "split_root": "/home/mukul/ME5411_integration",
-      "dataset_root": "/home/mukul/ME5411_integration/data",
+      "split_root": ".",
+      "dataset_root": "data",
       "rows": 7112,
       "per_class": {
         "0": {
@@ -274,7 +274,7 @@
     "torch_cuda_version": "13.0",
     "cudnn_deterministic": true
   },
-  "checkpoint": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s1_final.pt",
+  "checkpoint": "results/task7_3_comparison/mlp/models/mlp_s1_final.pt",
   "has_validation_subset": false,
   "selection_protocol": {
     "primary_metric": "val_accuracy on a validation subset carved out of the official 75% training portion",

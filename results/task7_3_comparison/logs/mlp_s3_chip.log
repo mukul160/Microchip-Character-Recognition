@@ -1,8 +1,8 @@
 ========================================================================
 Figure 1 inference (Task 7-2 MLP): mlp_s3
 ========================================================================
-checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s3_final.pt
-task6 dir        : /home/mukul/ME5411_integration/data/processed/task6
+checkpoint       : results/task7_3_comparison/mlp/models/mlp_s3_final.pt
+task6 dir        : data/processed/task6
 crop kind        : binary
 preprocessing    : {'input_size': 32, 'resize': 'aspect_pad', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
 Task 6 reference : HD44780A00 (stored by Tasks 1-6; manual check only)
@@ -26,6 +26,6 @@ reference string : HD44780A00
 character match  : 10/10 (100.0%)
 NOTE: this comparison is for reporting only. The reference text was not used to select the model or its preprocessing.
 
-predictions csv  : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/chip_inference/mlp_s3_chip_predictions.csv
-predictions json : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/chip_inference/mlp_s3_chip_predictions.json
-figure           : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures/mlp_s3_chip_predictions.png
+predictions csv  : results/task7_3_comparison/mlp/chip_inference/mlp_s3_chip_predictions.csv
+predictions json : results/task7_3_comparison/mlp/chip_inference/mlp_s3_chip_predictions.json
+figure           : results/task7_3_comparison/mlp/figures/mlp_s3_chip_predictions.png

@@ -6,7 +6,7 @@ digraph T1 { graph [fontname="Arial", fontsize=11, rankdir=TB, nodesep=0.3, rank
   q [label="Does one channel show\nthe characters better?", shape=diamond, fillcolor="#fff3d6"];
   g [label="Convert to grayscale"];
   h [label="Histogram (own code)\nrange, mean, std"];
-  subgraph cluster_m { label="Contrast enhancement methods"; labelloc=b; fontname="Arial"; fontsize=10; color="#aaaaaa"; style=dashed;
+  subgraph cluster_m { label="Contrast\lenhancement\lmethods\l"; labelloc=t; labeljust=l; fontname="Arial"; fontsize=10; color="#aaaaaa"; style=dashed;
     mm [label="Min/max stretch\n(own)"]; pc [label="Percentile stretch\n0.5-99.5 % (own)"];
     eq [label="Histogram equalization\nCDF lookup table (own,\nchecked vs OpenCV)"]; cl [label="CLAHE (OpenCV)\nclip-limit / tile sweep"]; }
   cmp [label="Compare: images, histograms,\nstatistics, clipped-pixel map"];

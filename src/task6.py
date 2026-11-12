@@ -8,7 +8,7 @@ defined once.
 These files are Figure 1 derived data: INFERENCE ONLY.  Nothing in this module
 may be used to build training sets or to select model settings.
 
-Expected files (see MEMBER_B_RUN_GUIDE.md in the Tasks 5-6 branch):
+Expected files (see RUN_GUIDE.md, section 2.2):
     index.csv        one row per character, in left-to-right reading order
     char_XX_binary.png          white character on black, 8 px padding
     char_XX_gray_foreground.png masked grayscale foreground

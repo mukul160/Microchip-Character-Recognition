@@ -1,6 +1,6 @@
 {
   "dataset": {
-    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "dataset_root": "data",
     "classes": [
       "0",
       "4",
@@ -31,8 +31,8 @@
     "images_sampled": 203
   },
   "shared_split": {
-    "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
-    "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+    "split_root": ".",
+    "dataset_root": "data",
     "rows": 7112,
     "per_class": {
       "0": {

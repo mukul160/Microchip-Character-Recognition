@@ -2,7 +2,7 @@
   "kind": "svm",
   "optional": true,
   "exp_name": "svm_size16",
-  "model_bundle": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_size16_svm.joblib",
+  "model_bundle": "results/task7_2_svm_sweep/models/svm_size16_svm.joblib",
   "preprocess_config": {
     "input_size": 16,
     "resize": "direct",
@@ -62,7 +62,7 @@
     "note": "an SVM stores support vectors, not a fixed parameter matrix; 'estimated_stored_floats' is the comparable size measure, while the MLP reports a trainable parameter count"
   },
   "test_set": {
-    "split_file": "/home/mukul/ME5411_project/data/splits/split.csv",
+    "split_file": "data/splits/split.csv",
     "n_samples": 1778,
     "per_class_support": {
       "0": 254,
@@ -75,8 +75,8 @@
     },
     "limited_smoke_test": false,
     "split_report": {
-      "split_root": "/home/mukul/ME5411_project",
-      "dataset_root": "/home/mukul/ME5411_project/data",
+      "split_root": ".",
+      "dataset_root": "data",
       "rows": 7112,
       "per_class": {
         "0": {
@@ -323,8 +323,8 @@
     "note": "the SVM baseline was not run on a GPU"
   },
   "figures": {
-    "confusion_matrix": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/figures/svm_size16_confusion_matrix.png"
+    "confusion_matrix": "results/task7_2_svm_sweep/figures/svm_size16_confusion_matrix.png"
   },
-  "predictions_csv": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/experiments/svm_size16_test_predictions.csv",
+  "predictions_csv": "results/task7_2_svm_sweep/experiments/svm_size16_test_predictions.csv",
   "leakage_statement": "Trained and tuned on rows marked 'train' in the shared split only. Figure 1 / Task 6 crops were not read."
 }

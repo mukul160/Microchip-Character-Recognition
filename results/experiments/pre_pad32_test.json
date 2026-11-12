@@ -1,7 +1,7 @@
 {
   "kind": "mlp",
   "exp_name": "pre_pad32",
-  "checkpoint": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-d-task7-2\\ME5411_Project-task7-2\\models\\pre_pad32_final.pt",
+  "checkpoint": "models/pre_pad32_final.pt",
   "checkpoint_stage": "final",
   "epochs_trained": 20,
   "is_reportable_final_result": true,
@@ -47,7 +47,7 @@
     }
   ],
   "test_set": {
-    "split_file": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data\\splits\\split.csv",
+    "split_file": "data/splits/split.csv",
     "n_samples": 1778,
     "per_class_support": {
       "0": 254,
@@ -60,8 +60,8 @@
     },
     "limited_smoke_test": false,
     "split_report": {
-      "split_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn",
-      "dataset_root": "C:\\Users\\Administrator\\Desktop\\memberD_task7-2\\ME5411_Project-member-c-task7-cnn\\ME5411_Project-member-c-task7-cnn\\data",
+      "split_root": ".",
+      "dataset_root": "data",
       "rows": 7112,
       "per_class": {
         "0": {

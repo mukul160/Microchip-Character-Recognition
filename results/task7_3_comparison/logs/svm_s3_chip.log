@@ -1,8 +1,8 @@
 ========================================================================
 Figure 1 inference (Task 7-2 SVM baseline): svm_s3
 ========================================================================
-model bundle     : /home/mukul/ME5411_integration/results/task7_3_comparison/svm/models/svm_s3_svm.joblib
-task6 dir        : /home/mukul/ME5411_integration/data/processed/task6
+model bundle     : results/task7_3_comparison/svm/models/svm_s3_svm.joblib
+task6 dir        : data/processed/task6
 crop kind        : binary
 preprocessing    : {'input_size': 32, 'resize': 'direct', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
 feature source   : hog
@@ -27,6 +27,6 @@ reference string : HD44780A00
 character match  : 9/10 (90.0%)
 NOTE: this comparison is for reporting only.
 
-predictions csv  : /home/mukul/ME5411_integration/results/task7_3_comparison/svm/chip_inference/svm_s3_chip_predictions.csv
-predictions json : /home/mukul/ME5411_integration/results/task7_3_comparison/svm/chip_inference/svm_s3_chip_predictions.json
-figure           : /home/mukul/ME5411_integration/results/task7_3_comparison/svm/figures/svm_s3_chip_predictions.png
+predictions csv  : results/task7_3_comparison/svm/chip_inference/svm_s3_chip_predictions.csv
+predictions json : results/task7_3_comparison/svm/chip_inference/svm_s3_chip_predictions.json
+figure           : results/task7_3_comparison/svm/figures/svm_s3_chip_predictions.png

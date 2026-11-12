@@ -2,8 +2,8 @@
   "kind": "svm_chip_inference",
   "optional": true,
   "exp_name": "svm_size48",
-  "model_bundle": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/models/svm_size48_svm.joblib",
-  "task6_dir": "/home/mukul/ME5411_project/data/processed/task6",
+  "model_bundle": "results/task7_2_svm_sweep/models/svm_size48_svm.joblib",
+  "task6_dir": "data/processed/task6",
   "task6_metadata_reference": "HD44780A00",
   "crop_kind": "binary",
   "preprocess_config": {
@@ -151,6 +151,6 @@
   "inference_timing_conditions": "batched scikit-learn predict on all Task 6 characters at once, on CPU, including HOG extraction for those characters",
   "confidence_note": "SVC(probability=False) provides no calibrated probability, so no confidence value is reported instead of fabricating one",
   "leakage_statement": "The Figure 1 characters are inference-only and were not used for training, tuning or model selection.",
-  "figure": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/figures/svm_size48_chip_predictions.png",
-  "csv": "/home/mukul/ME5411_project/results/task7_2_svm_sweep/chip_inference/svm_size48_chip_predictions.csv"
+  "figure": "results/task7_2_svm_sweep/figures/svm_size48_chip_predictions.png",
+  "csv": "results/task7_2_svm_sweep/chip_inference/svm_size48_chip_predictions.csv"
 }

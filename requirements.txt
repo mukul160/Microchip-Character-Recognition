@@ -1,13 +1,16 @@
-# Shared requirements for all tasks (1-7). Python 3.10 or newer.
-# Only the packages the project code imports. Lower bounds come from the members' own
-# requirement files and environments; the versions tested together are listed in README.md.
-numpy>=2.2
-opencv-python>=4.8
-matplotlib>=3.8
-pandas>=2.0          # Task 7-1
-pillow               # Task 7-2
-scikit-learn>=1.4    # Task 7-2 (SVM), Task 7-1 notebook
-joblib               # Task 7-2 (SVM model files)
-torch>=2.4           # Task 7; CPU build is enough, see README for CUDA
-torchvision>=0.19    # Task 7-1
-ipykernel            # to run the notebooks in VS Code / Jupyter
+# Pinned requirements for ALL tasks (1-7). Python 3.10 or newer (tested with 3.14.4).
+# Exact versions: these are the versions the results in the report were produced and checked with.
+# CPU-only PyTorch is enough. quickstart.sh passes --extra-index-url https://download.pytorch.org/whl/cpu
+# so that pip picks the small CPU build of torch/torchvision; for CUDA, see README.md.
+numpy==2.5.3
+opencv-python==5.0.0.93
+matplotlib==3.11.2
+pandas==3.0.6                 # Task 7-1
+pillow==13.0.0                # Task 7-2
+scikit-learn==1.9.1           # Task 7-2 (SVM), Task 7-1 notebook
+scipy==1.18.1                 # installed by scikit-learn; pinned because the SVM solver depends on it
+joblib==1.6.0                 # Task 7-2 (SVM model files)
+torch==2.14.0                 # Task 7
+torchvision==0.29.0           # Task 7-1
+ipykernel==7.4.0              # to run the notebooks in VS Code / Jupyter
+nbconvert==7.17.2             # to run the notebooks from the command line (see RUN_GUIDE.md)

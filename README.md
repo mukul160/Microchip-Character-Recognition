@@ -9,8 +9,8 @@
 | 3 | Yan Wang | A0353639U | 7-1 |
 | 4 | Yitian You | A0352535E | 7-2 |
 
-Some file names and notes refer to the members as A-D (for example `MEMBER_B_RUN_GUIDE.md`,
-`src/member_b.py`): A = Mukul Yadav, B = Yueyao Si, C = Yan Wang, D = Yitian You.
+Some file names and notes refer to the members as A-D (for example `src/member_b.py`):
+A = Mukul Yadav, B = Yueyao Si, C = Yan Wang, D = Yitian You.
 
 Image processing (Tasks 1-6) and CNN vs. non-CNN character classification (Task 7)
 on the microchip label image `Test_Image_2026.bmp`. Report due 2026-11-20, 23:59 SGT.
@@ -31,8 +31,9 @@ results/                    Task 7 result records (task7_cnn/, experiments/ for 
 report_figs/                figures used in the report (T<task>_...); flowcharts/ has one per task (T1-T7_2)
 src/                        scripts (see the table below)
 observations*.md            each member's notes for the report
-requirements.txt            shared Python packages for ALL tasks
+requirements.txt            exact package versions for ALL tasks
 quickstart.sh               one command: venv + install + environment check + the three quick-check commands
+RUN_GUIDE.md                the single run guide: setup, quick check and the commands for every task
 ```
 
 ## Quick start (Linux / macOS)
@@ -41,26 +42,26 @@ quickstart.sh               one command: venv + install + environment check + th
 bash quickstart.sh          # creates venv/, installs requirements.txt, runs the checks below
 ```
 
-It needs Python 3.10 or newer and an internet connection for `pip`. It installs the CPU build of
-PyTorch where one is available, and finishes by printing the three recognised strings
-(`HD44780A00`, `HD44780A00`, `HD4A780A00`). On Windows, follow the manual steps below.
+It needs Python 3.10 or newer and an internet connection for `pip`. It installs the exact versions in
+`requirements.txt` (the CPU build of PyTorch where one is available), and finishes by printing the three
+recognised strings (`HD44780A00`, `HD44780A00`, `HD4A780A00`). On Windows, follow the manual steps below.
+`RUN_GUIDE.md` is the only run guide: it covers setup, the quick check and how to run each task.
 
 ## Setup
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 python src/check_env.py           # prints package versions and loads the test image
 ```
 
-Python 3.10 or newer. On a machine without a GPU the default PyTorch build works on the CPU;
-for a smaller CPU-only install, run
-`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` first.
-For CUDA, install PyTorch first with the command from https://pytorch.org/get-started/locally/.
+Python 3.10 or newer. The extra index makes pip pick the small CPU-only PyTorch build on Linux and
+Windows, which is enough for every task. For CUDA, see `RUN_GUIDE.md`.
 
-`requirements.txt` covers every task. `requirements_member_b.txt` and `requirements_task7_cnn.txt`
-are the members' original per-task files, kept because their run guides refer to them.
+`requirements.txt` covers every task and pins exact versions (the same versions as under
+"Development Environment" below). The saved SVM models were written by scikit-learn 1.7.2, so loading
+them with the pinned 1.9.1 prints an `InconsistentVersionWarning`; the predictions are not affected.
 
 ## Data
 
@@ -71,17 +72,17 @@ The microchip image is never used as training data.
 ## How to run
 
 All commands are run from the repository root. Notebooks: select the venv as the kernel and use
-**Restart -> Run All**.
+**Restart -> Run All**. The commands, options and expected outputs for each task are in `RUN_GUIDE.md`.
 
-| Tasks | Code | Run guide | Owner |
-|-------|------|-----------|-------|
-| 1-4 | `notebooks/tasks_1_4.ipynb` | this README | Mukul Yadav |
-| 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | `MEMBER_B_RUN_GUIDE.md` | Yueyao Si |
-| 7 split | `python src/make_split.py --check` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
-| 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | `RUN_GUIDE_task7_cnn.md` | Yan Wang |
-| 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | `RUN_GUIDE.md` | Yitian You |
-| 7-2 SVM sensitivity | `python src/run_svm_sweep.py` | `results/task7_2_svm_sweep/README.md` | Mukul Yadav |
-| 7-3 comparison | `python src/run_task7_comparison.py` | below | Mukul Yadav |
+| Tasks | Code | `RUN_GUIDE.md` section | Owner |
+|-------|------|------------------------|-------|
+| 1-4 | `notebooks/tasks_1_4.ipynb` | 2.1 | Mukul Yadav |
+| 5-6 | `python src/member_b.py`, `notebooks/tasks_5_6.ipynb` | 2.2 | Yueyao Si |
+| 7 split | `python src/make_split.py --check` | 2.3 | Yan Wang |
+| 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | 2.4 | Yan Wang |
+| 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | 2.5 | Yitian You |
+| 7-2 SVM sensitivity | `python src/run_svm_sweep.py` | 2.5 (details: `results/task7_2_svm_sweep/README.md`) | Mukul Yadav |
+| 7-3 comparison | `python src/run_task7_comparison.py` | 2.6 (summary below) | Mukul Yadav |
 
 Order of dependence: Tasks 1-4 -> 5-6 -> 7. Every stage's outputs are committed, so any stage can
 be run on its own. `tasks_1_4.ipynb` takes under 30 seconds.
@@ -134,18 +135,18 @@ not bit-identical across machines, so its per-seed numbers differ slightly from 
 
 ## Development Environment
 
-All tasks were run together with:
+All tasks were run together with the versions pinned in `requirements.txt`:
 
 ```
 Python        3.14.4
 numpy         2.5.3
-opencv        5.0.0
+opencv        5.0.0 (opencv-python 5.0.0.93)
 matplotlib    3.11.2
 pandas        3.0.6
 scikit-learn  1.9.1
 torch         2.14.0+cu130 | torchvision 0.29.0+cu130 | CUDA available: True
 ```
 
-`requirements.txt` was also checked in a fresh environment with CPU-only PyTorch 2.14.1:
-`src/member_b.py`, `src/make_split.py --check` and the three chip-inference commands above run
-there and reproduce the committed outputs.
+`requirements.txt` was also checked in a fresh environment with the CPU-only build of the same
+versions (torch 2.14.0+cpu, torchvision 0.29.0+cpu): `quickstart.sh` and the commands of
+`RUN_GUIDE.md` run there and reproduce the committed outputs.

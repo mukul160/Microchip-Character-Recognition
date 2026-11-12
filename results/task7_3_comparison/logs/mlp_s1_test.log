@@ -1,7 +1,7 @@
 ========================================================================
 Task 7-2 evaluation: mlp_s1
 ========================================================================
-checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s1_final.pt
+checkpoint       : results/task7_3_comparison/mlp/models/mlp_s1_final.pt
 checkpoint stage : final
 epochs trained   : 20 (E*)
 trained on       : 5334 samples (full official 75%)
@@ -43,6 +43,6 @@ largest confusions
 batched inference: 0.0008 ms/sample (1328827.5 samples/s, batch 256, device cpu)
 single-sample    : 0.0323 ms/sample (30997.3 samples/s, batch 1, device cpu)
 
-result record    : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s1_test.json
-predictions      : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s1_test_predictions.csv
-figures          : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures
+result record    : results/task7_3_comparison/mlp/experiments/mlp_s1_test.json
+predictions      : results/task7_3_comparison/mlp/experiments/mlp_s1_test_predictions.csv
+figures          : results/task7_3_comparison/mlp/figures

@@ -1,7 +1,7 @@
 # `src/` module map
 
 Read `../README.md` for the environment and the run order, and `../RUN_GUIDE.md`
-for the exact commands. This file explains which module is responsible for what,
+(the single run guide) for the exact commands. This file explains which module is responsible for what,
 so nothing has to be inferred from filenames.
 
 | module | responsibility | imported by |

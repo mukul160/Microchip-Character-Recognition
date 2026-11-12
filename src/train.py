@@ -379,7 +379,7 @@ def build_parser() -> argparse.ArgumentParser:
                           "record gets the _final suffix automatically")
     run.add_argument("--stage", choices=["selection", "final"], default="selection",
                      help="selection = fit/validation selection stage (default); "
-                          "final = retrain on the full official 75% for E* epochs")
+                          "final = retrain on the full official 75%% for E* epochs")
     run.add_argument("--retrain-from", default=None,
                      help="selection record JSON supplying E*; required when "
                           "--stage final, ignored otherwise")

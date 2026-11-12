@@ -1,8 +1,8 @@
 {
   "kind": "mlp_chip_inference",
   "exp_name": "mlp_s4",
-  "checkpoint": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s4_final.pt",
-  "task6_dir": "/home/mukul/ME5411_integration/data/processed/task6",
+  "checkpoint": "results/task7_3_comparison/mlp/models/mlp_s4_final.pt",
+  "task6_dir": "data/processed/task6",
   "task6_metadata_reference": "HD44780A00",
   "crop_kind": "binary",
   "preprocess_config": {
@@ -159,6 +159,6 @@
     "torch_cuda_version": "13.0",
     "cudnn_deterministic": false
   },
-  "figure": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/figures/mlp_s4_chip_predictions.png",
-  "csv": "/home/mukul/ME5411_integration/results/task7_3_comparison/mlp/chip_inference/mlp_s4_chip_predictions.csv"
+  "figure": "results/task7_3_comparison/mlp/figures/mlp_s4_chip_predictions.png",
+  "csv": "results/task7_3_comparison/mlp/chip_inference/mlp_s4_chip_predictions.csv"
 }

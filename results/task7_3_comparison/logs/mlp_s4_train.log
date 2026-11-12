@@ -6,8 +6,8 @@ device           : cpu
 preprocessing    : {'input_size': 32, 'resize': 'aspect_pad', 'representation': 'gray', 'threshold': None, 'threshold_source': 'none', 'polarity': 'auto_dark_bg', 'normalization': 'unit'}
 architecture     : 1024 -> 256 -> 7 (relu)
 epochs           : 20  (E* taken from results/experiments/pre_pad32.json)
-dataset root     : /home/mukul/ME5411_integration/data
-split root       : /home/mukul/ME5411_integration
+dataset root     : data
+split root       : .
 train rows       : 5334 (fitting on 5334)
 test rows        : 1778 in the shared split (not loaded here; only src/evaluate.py reads the test set)
 parameters       : 264,199
@@ -34,9 +34,9 @@ epoch  20/20  train loss 0.0087 acc 0.9998  1.0s
 
 training finished: 22.3s total, best epoch 19 (train_accuracy=1.0000)
 final stage: trained for exactly E* = 20 epochs on all 5334 official training samples, no validation, no early stopping. This is the checkpoint to evaluate on the test set, once.
-checkpoint       : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s4_final.pt
-experiment record: /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s4_final.json
-history record   : /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/experiments/mlp_s4_final_history.json
+checkpoint       : results/task7_3_comparison/mlp/models/mlp_s4_final.pt
+experiment record: results/task7_3_comparison/mlp/experiments/mlp_s4_final.json
+history record   : results/task7_3_comparison/mlp/experiments/mlp_s4_final_history.json
 
 This is the FINAL checkpoint. Evaluate it on the official test set exactly once:
-  python src/evaluate.py --checkpoint /home/mukul/ME5411_integration/results/task7_3_comparison/mlp/models/mlp_s4_final.pt --split-file data/splits/split.csv --dataset-root data
+  python src/evaluate.py --checkpoint results/task7_3_comparison/mlp/models/mlp_s4_final.pt --split-file data/splits/split.csv --dataset-root data
