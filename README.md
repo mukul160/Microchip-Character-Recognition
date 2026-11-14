@@ -31,10 +31,11 @@ results/                    Task 7 result records (task7_cnn/, experiments/ for 
                             task7_3_comparison/)
 report_figs/                figures used in the report (T<task>_...); flowcharts/ has one per task (T1-T7_2)
 src/                        scripts (see the table below)
-observations*.md            each member's notes for the report
+observations*.md            each member's working notes (repository only; not in the submission zip)
 requirements.txt            exact package versions for ALL tasks
 quickstart.sh               one command: venv + install + environment check + the three quick-check commands
 RUN_GUIDE.md                the single run guide: setup, quick check and the commands for every task
+Group_22_Report.pdf         the report (added to the submission zip; written in LaTeX on Overleaf)
 ```
 
 ## Quick start (Linux / macOS)
