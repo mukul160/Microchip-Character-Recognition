@@ -12,6 +12,11 @@ running the code in `src/`.
 | `svm_hog32_svm.joblib` | Fitted scikit-learn pipeline for the **fixed** optional SVM baseline (HOG + RBF, C=10, gamma=scale). Official test 99.61%. Figure 1 was not run for this model. |
 | `svm_hog32_tuned_svm.joblib` | Fitted pipeline for the **tuned** optional SVM (HOG + RBF, C=100, gamma=0.001 chosen by 3-fold training-side CV). Official test 99.72%, Figure 1 9/10. |
 
+The two SVM bundles were trained with scikit-learn 1.7.2 and re-saved, without retraining, with the pinned
+scikit-learn 1.9.1 on 2026-11-14, so that they load without an `InconsistentVersionWarning`. The re-saved
+pipelines have identical support vectors, coefficients and intercepts, and give identical predictions and
+decision values on all 1778 test images.
+
 Two traps worth knowing when reading the SVM records:
 
 1. `svm_config` in `svm_hog32_tuned.json` still holds the **initial** values

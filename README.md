@@ -62,8 +62,7 @@ Python 3.10 or newer. The extra index makes pip pick the small CPU-only PyTorch 
 Windows, which is enough for every task. For CUDA, see `RUN_GUIDE.md`.
 
 `requirements.txt` covers every task and pins exact versions (the same versions as under
-"Development Environment" below). The saved SVM models were written by scikit-learn 1.7.2, so loading
-them with the pinned 1.9.1 prints an `InconsistentVersionWarning`; the predictions are not affected.
+"Development Environment" below). Every saved model loads with these versions without warnings.
 
 ## Data
 

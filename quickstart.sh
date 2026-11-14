@@ -2,6 +2,8 @@
 # One-command setup and smoke test. Run from anywhere: bash quickstart.sh
 set -euo pipefail
 cd "$(dirname "$0")"
+# Keep the environment isolated from other Python installations on PYTHONPATH (e.g. ROS).
+unset PYTHONPATH
 
 PY="${PYTHON:-python3}"
 "$PY" - <<'P'

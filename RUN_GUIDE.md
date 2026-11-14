@@ -63,9 +63,7 @@ python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib \
     --task6-dir data/processed/task6                               # SVM -> HD4A780A00
 ```
 
-The SVM's `HD4A780A00` is the expected result (its 4 is read as an A). Loading the saved SVM may print
-an `InconsistentVersionWarning` from scikit-learn, because the file was saved with scikit-learn 1.7.2;
-the prediction is not affected.
+The SVM's `HD4A780A00` is the expected result (its 4 is read as an A).
 
 ## 2. Run one task
 
@@ -290,4 +288,4 @@ Training of the single final models (2.4 to 2.5) and the CNN sensitivity study a
 | Training is slow | No GPU was found and the CPU is used. Task 7-1 and 7-2 models are small and train on the CPU in about a minute. |
 | A retrained CNN differs slightly from the saved one | CPU training of the CNN is not bit-identical across machines or thread counts; a few test images can change. The MLP and the SVM reproduce exactly. |
 | `refusing to evaluate a stage='selection' checkpoint` | `evaluate.py` only scores final-stage checkpoints (`*_final.pt`), so that the test set is never used for selection. |
-| `InconsistentVersionWarning` when loading an SVM | The saved model was written by scikit-learn 1.7.2. The prediction is not affected. |
+| `pip` prints `ERROR: pip's dependency resolver ...` about packages that are not in `requirements.txt` (for example ROS packages) | Another Python installation is on `PYTHONPATH`. It does not affect this project; `quickstart.sh` clears `PYTHONPATH`, and by hand you can run `unset PYTHONPATH` before activating the environment. |
