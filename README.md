@@ -83,6 +83,7 @@ All commands are run from the repository root. Notebooks: select the venv as the
 | 7-1 CNN | `python src/predict_cnn.py`, `src/train_cnn.py`, `notebooks/task7_cnn.ipynb` | 2.4 | Yan Wang |
 | 7-2 MLP, SVM | `src/train.py`, `src/evaluate.py`, `src/infer_chip.py`, `src/train_svm.py`, `src/infer_chip_svm.py` | 2.5 | Yitian You |
 | 7-2 SVM sensitivity | `python src/run_svm_sweep.py` | 2.5 (details: `results/task7_2_svm_sweep/README.md`) | Mukul Yadav |
+| 7-2 report figures | `python src/plot_report_confusions.py` (confusion matrices, from the stored test records) | 2.5 | Mukul Yadav |
 | 7-3 comparison | `python src/run_task7_comparison.py` | 2.6 (summary below) | Mukul Yadav |
 | Upper line 7M2 | `tasks_1_4.ipynb` (last cell), `python src/member_b.py --line 7M2`, the three classifiers with `--task6-dir data/processed/task6_7M2` | 2.7 | Mukul Yadav |
 

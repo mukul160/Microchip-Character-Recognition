@@ -220,6 +220,16 @@ python src/run_svm_sweep.py                 # add --skip-train to re-summarise e
 Writes `results/task7_2_svm_sweep/` (records, logs, `sweep_summary.csv`) and `report_figs/T7_2_SVM_01_sweep.png`.
 The intermediate SVM bundles go to `results/task7_2_svm_sweep/models/` (not tracked by git).
 
+**Report confusion matrices (seconds).**
+
+```bash
+python src/plot_report_confusions.py
+```
+
+Redraws `report_figs/T7_2_03_mlp_confusion_matrix.png` and `report_figs/T7_2_SVM_02_confusion_matrix.png`
+from the matrices stored in `results/experiments/pre_pad32_test.json` and `svm_hog32_tuned.json`
+(no model is run).
+
 **Analysis notebook.**
 
 ```bash
