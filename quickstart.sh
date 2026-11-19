@@ -18,15 +18,50 @@ bar() {  # bar "what is running now"
 step() { bar "next: $1"; }   # call before a step
 tick() { DONE=$((DONE + 1)); }
 
-PY="${PYTHON:-python3}"
-"$PY" - <<'P'
-import sys
-if sys.version_info < (3, 10):
-    sys.exit("Python 3.10 or newer is required (found %d.%d)" % sys.version_info[:2])
-P
+# The pinned versions (numpy 2.5.3, scipy 1.18.1, ...) need Python 3.12 or newer. Use $PYTHON if set,
+# otherwise the newest suitable interpreter on PATH. If there is none, a private Python 3.12 is
+# downloaded automatically (with "uv", installed into .uv_bootstrap/), so nothing has to be typed.
+ok_python() { "$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' >/dev/null 2>&1; }
+PY=""; USE_UV=0
+if [ -n "${PYTHON:-}" ]; then
+    if ok_python "$PYTHON"; then PY="$PYTHON"; fi
+else
+    for c in python3.14 python3.13 python3.12 python3 python; do
+        if command -v "$c" >/dev/null 2>&1 && ok_python "$c"; then PY="$c"; break; fi
+    done
+fi
+if [ -z "$PY" ]; then
+    found="$(${PYTHON:-python3} --version 2>&1)" || found="${found:-no python3 on PATH}"
+    echo "No Python 3.12+ found ($found). Downloading a private Python 3.12 (one time, about 1 minute)."
+    BOOT="$PWD/.uv_bootstrap"
+    if [ ! -x "$BOOT/bin/uv" ]; then
+        BASEPY="$(command -v python3 || command -v python || true)"
+        if [ -z "$BASEPY" ] || ! "$BASEPY" -m pip --version >/dev/null 2>&1; then
+            echo "ERROR: cannot fetch Python 3.12 automatically (no python3 with pip found)." >&2
+            echo "Install Python 3.12 or newer (e.g. 'sudo apt install python3.12 python3.12-venv') and run quickstart.sh again." >&2
+            exit 1
+        fi
+        "$BASEPY" -m pip install --quiet --target "$BOOT" uv >/dev/null \
+            || { echo "ERROR: could not install the downloader (is the internet reachable?)." >&2; exit 1; }
+        chmod +x "$BOOT/bin/uv" 2>/dev/null || true
+    fi
+    USE_UV=1
+    PY="python3.12 (downloaded)"
+fi
+echo "Using $PY"
 
 step "create virtual environment"
-if [ ! -d venv ]; then "$PY" -m venv venv; fi
+if [ -d venv ] && ! ok_python venv/bin/python 2>/dev/null && ! ok_python venv/Scripts/python 2>/dev/null; then
+    echo "The existing venv/ was built with an older Python; rebuilding it."
+    rm -rf venv
+fi
+if [ ! -d venv ]; then
+    if [ "$USE_UV" = 1 ]; then
+        "$BOOT/bin/uv" venv --quiet --seed --python 3.12 venv
+    else
+        "$PY" -m venv venv
+    fi
+fi
 tick
 # shellcheck disable=SC1091
 source venv/bin/activate

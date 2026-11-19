@@ -16,7 +16,7 @@ run on its own, in any order. The order of dependence is Tasks 1-4, then 5-6, th
 
 ## 0. Setup
 
-Python 3.10 or newer, and an internet connection for `pip`.
+Python 3.12 or newer (`quickstart.sh` downloads a private one if the machine only has an older Python), and an internet connection for `pip`.
 
 **Option A: one command (Linux / macOS).**
 
@@ -298,4 +298,5 @@ Training of the single final models (2.4 to 2.5) and the CNN sensitivity study a
 | Training is slow | No GPU was found and the CPU is used. Task 7-1 and 7-2 models are small and train on the CPU in about a minute. |
 | A retrained CNN differs slightly from the saved one | CPU training of the CNN is not bit-identical across machines or thread counts; a few test images can change. The MLP and the SVM reproduce exactly. |
 | `refusing to evaluate a stage='selection' checkpoint` | `evaluate.py` only scores final-stage checkpoints (`*_final.pt`), so that the test set is never used for selection. |
+| `quickstart.sh` says `No Python 3.12+ found ... Downloading a private Python 3.12` | Expected on a machine with an older Python (the pinned libraries need 3.12 or newer). The script downloads a private Python 3.12 once (about 1 minute, into `.uv_bootstrap/` and `venv/`) and carries on; nothing to type. It only stops if there is no `python3` with `pip` at all or no internet; then install Python 3.12 (for example `sudo apt install python3.12 python3.12-venv`) and run it again. |
 | `pip` prints `ERROR: pip's dependency resolver ...` about packages that are not in `requirements.txt` (for example ROS packages) | Another Python installation is on `PYTHONPATH`. It does not affect this project; `quickstart.sh` clears `PYTHONPATH`, and by hand you can run `unset PYTHONPATH` before activating the environment. |

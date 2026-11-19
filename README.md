@@ -44,7 +44,7 @@ Group_22_Report.pdf         the report (added to the submission zip; written in 
 bash quickstart.sh          # creates venv/, installs requirements.txt, runs the checks below
 ```
 
-It needs Python 3.10 or newer and an internet connection for `pip`. It installs the exact versions in
+It needs an internet connection for `pip`; if the machine has no Python 3.12 or newer, the script downloads a private one by itself. It installs the exact versions in
 `requirements.txt` (the CPU build of PyTorch where one is available), and finishes by printing the three
 recognised strings (`HD44780A00`, `HD44780A00`, `HD4A780A00`). On Windows, follow the manual steps below.
 `RUN_GUIDE.md` is the only run guide: it covers setup, the quick check and how to run each task.
@@ -58,7 +58,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 python src/check_env.py           # prints package versions and loads the test image
 ```
 
-Python 3.10 or newer. The extra index makes pip pick the small CPU-only PyTorch build on Linux and
+Python 3.12 or newer. The extra index makes pip pick the small CPU-only PyTorch build on Linux and
 Windows, which is enough for every task. For CUDA, see `RUN_GUIDE.md`.
 
 `requirements.txt` covers every task and pins exact versions (the same versions as under

@@ -1,4 +1,4 @@
-# Pinned requirements for ALL tasks (1-7). Python 3.10 or newer (tested with 3.14.4).
+# Pinned requirements for ALL tasks (1-7). Python 3.12 or newer (tested with 3.14.4).
 # Exact versions: these are the versions the results in the report were produced and checked with.
 # CPU-only PyTorch is enough. quickstart.sh passes --extra-index-url https://download.pytorch.org/whl/cpu
 # so that pip picks the small CPU build of torch/torchvision; for CUDA, see README.md.
