@@ -5,6 +5,19 @@ cd "$(dirname "$0")"
 # Keep the environment isolated from other Python installations on PYTHONPATH (e.g. ROS).
 unset PYTHONPATH
 
+# Progress bar: one tick per step, with elapsed time (the pip install is the slow one).
+TOTAL=7; DONE=0; T0=$(date +%s)
+bar() {  # bar "what is running now"
+    local w=28 f=$((DONE * 28 / TOTAL)) e=$(( $(date +%s) - T0 )) on="" off=""
+    while [ ${#on} -lt "$f" ]; do on+="#"; done
+    while [ ${#off} -lt $((w - f)) ]; do off+="-"; done
+    local eta="--"
+    [ "$DONE" -gt 0 ] && eta="~$(( e * (TOTAL - DONE) / DONE ))s"
+    printf '[%s%s] %d/%d  elapsed %ds  remaining %s  %s\n' "$on" "$off" "$DONE" "$TOTAL" "$e" "$eta" "$1"
+}
+step() { bar "next: $1"; }   # call before a step
+tick() { DONE=$((DONE + 1)); }
+
 PY="${PYTHON:-python3}"
 "$PY" - <<'P'
 import sys
@@ -12,25 +25,40 @@ if sys.version_info < (3, 10):
     sys.exit("Python 3.10 or newer is required (found %d.%d)" % sys.version_info[:2])
 P
 
+step "create virtual environment"
 if [ ! -d venv ]; then "$PY" -m venv venv; fi
+tick
 # shellcheck disable=SC1091
 source venv/bin/activate
+step "install packages (a few minutes on a first run)"
 python -m pip install --quiet --upgrade pip
 # The extra index lets pip pick the small CPU-only PyTorch build on Linux and Windows;
 # on macOS the default wheels are already CPU builds.
 python -m pip install --quiet -r requirements.txt \
     --extra-index-url https://download.pytorch.org/whl/cpu
+tick
 
+step "environment check"
 echo "== environment check =="
 python src/check_env.py
+tick
+step "shared split check"
 echo "== shared split check =="
 python src/make_split.py --check
+tick
+step "CNN on the chip"
 echo "== CNN on the ten chip characters (expect HD44780A00) =="
 python src/predict_cnn.py --cpu
+tick
+step "MLP on the chip"
 echo "== MLP (expect HD44780A00) =="
 python src/infer_chip.py --checkpoint models/pre_pad32_final.pt \
     --task6-dir data/processed/task6 --device cpu
+tick
+step "SVM on the chip"
 echo "== SVM on HOG (expect HD4A780A00) =="
 python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib \
     --task6-dir data/processed/task6
+tick
+bar done
 echo "Quick start finished."

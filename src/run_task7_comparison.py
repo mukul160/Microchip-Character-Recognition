@@ -36,6 +36,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from progress import Progress
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 OUT = ROOT / "results" / "task7_3_comparison"
@@ -49,21 +51,28 @@ COLOURS = {"CNN": "#2a78d6", "MLP": "#eb6834", "SVM": "#1baf7a"}   # fixed categ
 
 
 # ------------------------------------------------------------------ training
+BAR = None   # set to a progress.Progress before training starts
+
+
 def run(cmd, log_name):
     """Run one member script from the repository root; keep its console output as a log."""
     log = OUT / "logs" / f"{log_name}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    print(f"  {log_name} ...", end=" ", flush=True)
-    t0 = time.perf_counter()
+    if BAR is not None:
+        BAR.start(log_name)
     with open(log, "w") as f:
         result = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
-    print(f"{time.perf_counter() - t0:.0f} s")
     if result.returncode != 0:
+        print()
         raise SystemExit(f"{log_name} failed, see {log.relative_to(ROOT)}")
+    if BAR is not None:
+        BAR.step(log_name)
 
 
 def train_all(seeds):
+    global BAR
     py = sys.executable
+    BAR = Progress(1 + 5 * len(seeds), "training")
     # CNN: train_cnn.py writes to a fixed results folder, so its OUT_DIR is redirected here.
     cnn_dir = OUT / "cnn"
     snippet = (f"import sys; sys.path.insert(0, {str(SRC)!r}); import train_cnn; "

@@ -211,7 +211,7 @@ python src/infer_chip_svm.py --model models/svm_hog32_tuned_svm.joblib --task6-d
 `train_svm.py` has no selection stage and scores the test split directly, so treat its test number as a
 secondary result. Expected: test accuracy 0.997188 for the tuned model and `HD4A780A00` on the chip.
 
-**SVM sensitivity sweep (14 variants, about 10 minutes).**
+**SVM sensitivity sweep (14 variants, about 10 minutes; a progress bar shows steps, elapsed time and ETA).**
 
 ```bash
 python src/run_svm_sweep.py                 # add --skip-train to re-summarise existing runs

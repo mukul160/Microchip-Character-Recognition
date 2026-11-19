@@ -25,6 +25,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from progress import Progress
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "task7_2_svm_sweep"
 FIG = ROOT / "report_figs" / "T7_2_SVM_01_sweep.png"
@@ -52,20 +54,26 @@ VARIANTS = [
     ("block3",      "HOG block",      "3x3",                         {"--hog-block": "3"}),
 ]
 
+BAR = None   # set to a progress.Progress before training starts
+
 
 def run(cmd, log_name):
     log = OUT / "logs" / f"{log_name}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    print(f"  {log_name} ...", end=" ", flush=True)
-    t0 = time.perf_counter()
+    if BAR is not None:
+        BAR.start(log_name)
     with open(log, "w") as f:
         result = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
-    print(f"{time.perf_counter() - t0:.0f} s")
     if result.returncode != 0:
+        print()
         raise SystemExit(f"{log_name} failed, see {log.relative_to(ROOT)}")
+    if BAR is not None:
+        BAR.step(log_name)
 
 
 def train_all():
+    global BAR
+    BAR = Progress(2 * len(VARIANTS), "SVM sweep")
     for name, _, _, change in VARIANTS:
         opts = {**BASE, **change}
         args = [a for k, v in opts.items() for a in ((k,) if v is None else (k, v))]

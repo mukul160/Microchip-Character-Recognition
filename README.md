@@ -33,7 +33,7 @@ report_figs/                figures used in the report (T<task>_...); flowcharts
 src/                        scripts (see the table below)
 observations*.md            each member's working notes (repository only; not in the submission zip)
 requirements.txt            exact package versions for ALL tasks
-quickstart.sh               one command: venv + install + environment check + the three quick-check commands
+quickstart.sh               one command: venv + install + environment check + the three quick-check commands, with a step progress bar
 RUN_GUIDE.md                the single run guide: setup, quick check and the commands for every task
 Group_22_Report.pdf         the report (added to the submission zip; written in LaTeX on Overleaf)
 ```
@@ -114,7 +114,7 @@ telling the owners of Tasks 5-7, because all later results depend on them.
 
 ## Task 7-3: comparison on one computer
 
-`python src/run_task7_comparison.py` (about 7 minutes) runs the members' own training scripts,
+`python src/run_task7_comparison.py` (about 7 minutes, with a progress bar showing steps, elapsed time and ETA) runs the members' own training scripts,
 unchanged, for the final CNN, MLP and SVM with the same five seeds (42, 1, 2, 3, 4), all on the CPU.
 It then times the three seed-42 models with one shared procedure. Outputs go to
 `results/task7_3_comparison/` (the members' own results are not modified) and to
@@ -153,3 +153,9 @@ torch         2.14.0+cu130 | torchvision 0.29.0+cu130 | CUDA available: True
 `requirements.txt` was also checked in a fresh environment with the CPU-only build of the same
 versions (torch 2.14.0+cpu, torchvision 0.29.0+cpu): `quickstart.sh` and the commands of
 `RUN_GUIDE.md` run there and reproduce the committed outputs.
+
+## Use of AI tools
+
+Claude (Anthropic) and ChatGPT (OpenAI) were used to explain concepts, to resolve bugs in
+integrating the tasks, and to create the startup scripts. The methods and observations come from
+the group members. We have reviewed all content and are responsible for its accuracy.
