@@ -9,6 +9,9 @@
 | 3 | Yan Wang | A0353639U | 7-1 |
 | 4 | Yitian You | A0352535E | 7-2 |
 
+> [!NOTE]
+> **Academic disclosure.** This project was completed as coursework for **ME5411 Robot Vision** at the **National University of Singapore (NUS)**, Department of Mechanical Engineering, College of Design and Engineering, in Semester 1 of Academic Year 2026/2027, as part of our **Master of Science (MSc) in Robotics**. The work was submitted for assessment, and it is shared here for reference only. It is not an official NUS publication. If you are taking the same module, follow its academic integrity and reuse rules before you use anything from this repository.
+
 Some file names and notes refer to the members as A-D (for example `src/member_b.py`):
 A = Mukul Yadav, B = Yueyao Si, C = Yan Wang, D = Yitian You.
 
